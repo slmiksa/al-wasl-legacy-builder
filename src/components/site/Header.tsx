@@ -24,7 +24,7 @@ export function Header() {
   }, [open]);
 
   const pillLink =
-    "whitespace-nowrap rounded-full px-3.5 py-2 text-[13px] font-medium leading-none text-ink-soft transition-all hover:bg-background hover:text-gold-deep";
+    "whitespace-nowrap rounded-full px-3 py-2 text-[12.5px] font-medium leading-none text-ink-soft transition-all hover:bg-background hover:text-gold-deep";
 
   return (
     <>
@@ -44,7 +44,7 @@ export function Header() {
           {/* floating pill nav */}
           <nav
             className={cn(
-              "hidden items-center gap-0.5 rounded-full border border-gold/15 bg-secondary/80 p-1.5 backdrop-blur-xl transition-shadow lg:flex",
+              "hidden items-center gap-0.5 rounded-full border border-gold/15 bg-secondary/80 p-1.5 backdrop-blur-xl transition-shadow xl:flex",
               scrolled && "shadow-[0_14px_40px_-26px_rgba(110,89,38,0.85)]",
             )}
           >
@@ -55,7 +55,7 @@ export function Header() {
                 className={pillLink}
                 activeProps={{
                   className:
-                    "whitespace-nowrap rounded-full bg-background px-3.5 py-2 text-[13px] font-semibold leading-none text-gold-deep shadow-[0_6px_18px_-10px_rgba(110,89,38,0.8)]",
+                    "whitespace-nowrap rounded-full bg-background px-3 py-2 text-[12.5px] font-semibold leading-none text-gold-deep shadow-[0_6px_18px_-10px_rgba(110,89,38,0.8)]",
                 }}
                 activeOptions={{ exact: n.to === "/" }}
               >
@@ -68,7 +68,7 @@ export function Header() {
               onMouseLeave={() => setPoliciesOpen(false)}
             >
               <button className={cn(pillLink, "flex items-center gap-1")} type="button">
-                السياسات والضوابط
+                <span className="whitespace-nowrap">السياسات والضوابط</span>
                 <ChevronDown className="size-3.5" />
               </button>
               {policiesOpen && (
@@ -91,14 +91,14 @@ export function Header() {
           <div className="flex items-center gap-2">
             <Link
               to="/en"
-              className="hidden items-center gap-2 rounded-full border border-gold/20 bg-secondary/80 px-4 py-2 text-[12px] font-semibold text-gold-deep backdrop-blur-xl transition-colors hover:bg-background md:inline-flex"
+              className="hidden items-center gap-2 rounded-full border border-gold/20 bg-secondary/80 px-4 py-2 text-[12px] font-semibold text-gold-deep backdrop-blur-xl transition-colors hover:bg-background md:inline-flex xl:hidden 2xl:inline-flex"
             >
               <Globe className="size-3.5" />
               English
             </Link>
             <a
               href={`tel:${company.unified}`}
-              className="hidden items-center gap-2 rounded-full border border-gold/20 bg-secondary/80 px-4 py-2 text-[12px] font-semibold text-ink-soft backdrop-blur-xl transition-colors hover:text-gold-deep lg:inline-flex"
+              className="hidden items-center gap-2 rounded-full border border-gold/20 bg-secondary/80 px-4 py-2 text-[12px] font-semibold text-ink-soft backdrop-blur-xl transition-colors hover:text-gold-deep 2xl:inline-flex"
               dir="ltr"
             >
               <Phone className="size-3.5 text-gold" />
@@ -116,7 +116,7 @@ export function Header() {
               type="button"
               onClick={() => setOpen((v) => !v)}
               aria-label="القائمة"
-              className="inline-flex size-11 items-center justify-center rounded-full border border-gold/20 bg-secondary/80 text-ink backdrop-blur-xl lg:hidden"
+              className="inline-flex size-11 items-center justify-center rounded-full border border-gold/20 bg-secondary/80 text-ink backdrop-blur-xl xl:hidden"
             >
               {open ? <X className="size-5" /> : <Menu className="size-5" />}
             </button>
@@ -125,7 +125,7 @@ export function Header() {
       </header>
 
       {open && (
-        <div className="fixed inset-0 top-0 z-40 overflow-y-auto bg-background/97 pt-28 backdrop-blur-xl lg:hidden">
+        <div className="fixed inset-0 top-0 z-40 overflow-y-auto bg-background/97 pt-28 backdrop-blur-xl xl:hidden">
           <nav className="mx-auto flex max-w-7xl flex-col gap-1.5 px-5 pb-16">
             {nav.map((n) => (
               <Link
