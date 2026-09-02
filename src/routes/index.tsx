@@ -42,50 +42,59 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <>
-      <section className="surface-dark relative overflow-hidden">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-10"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle at 12% 18%, var(--gold-soft) 0, transparent 42%), radial-gradient(circle at 88% 78%, var(--gold) 0, transparent 45%)",
-          }}
-        />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 md:py-28 lg:grid-cols-[1.15fr_0.85fr]">
+      <section className="hero-canvas relative overflow-hidden">
+        <div aria-hidden className="dot-grid pointer-events-none absolute inset-0 opacity-50" />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 pb-20 pt-10 md:pb-28 md:pt-16 lg:grid-cols-[1fr_1fr]">
           <Reveal>
-            <p className="mb-4 text-xs font-medium tracking-[0.25em] text-gold-soft">
+            <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-gold/20 bg-card/70 px-4 py-1.5 text-[11px] font-semibold tracking-[0.16em] text-gold-deep backdrop-blur">
+              <span className="size-1.5 rounded-full bg-gold" />
               تحت إشراف وتنظيم البنك المركزي السعودي
             </p>
-            <h1 className="text-2xl leading-[1.55] md:text-[2.6rem]">
-              الشركة الرائدة في المملكة العربية السعودية لتحصيل الديون
+            <h1 className="text-3xl font-extrabold leading-[1.45] text-ink md:text-[3.1rem]">
+              الشركة الرائدة في المملكة
+              <br />
+              <span className="gold-text">لتحصيل الديون</span>
             </h1>
-            <p className="mt-6 max-w-2xl text-sm leading-9 text-white/75 md:text-base">{heroIntro}</p>
-            <div className="mt-9 flex flex-wrap gap-3">
+            <p className="mt-6 max-w-xl text-sm leading-9 text-muted-foreground md:text-base">{heroIntro}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 to="/services"
-                className="rounded-md bg-gold px-7 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-gold-deep"
+                className="rounded-full bg-gold px-7 py-3.5 text-sm font-medium text-primary-foreground shadow-[0_20px_44px_-22px_rgba(151,124,59,1)] transition-colors hover:bg-gold-deep"
               >
                 تعرف على خدماتنا
               </Link>
               <Link
                 to="/contact"
-                className="rounded-md border border-white/25 px-7 py-3 text-sm font-medium transition-colors hover:border-gold-soft hover:text-gold-soft"
+                className="rounded-full border border-gold/25 bg-card/70 px-7 py-3.5 text-sm font-medium text-ink backdrop-blur transition-colors hover:border-gold hover:text-gold-deep"
               >
                 تواصل معنا
               </Link>
             </div>
           </Reveal>
-          <Reveal delay={120} className="justify-self-center">
+
+          <Reveal delay={120} className="relative grid place-items-center">
+            <div aria-hidden className="absolute inset-0 grid place-items-center">
+              <div className="spin-very-slow relative size-[300px] md:size-[430px]">
+                {[0, 18, 36, 54].map((deg) => (
+                  <span
+                    key={deg}
+                    className="absolute inset-0 rounded-[2.5rem] border border-gold/20"
+                    style={{ transform: `rotate(${deg}deg)` }}
+                  />
+                ))}
+              </div>
+            </div>
             <img
               src={company.logo}
               alt="شعار شركة الوصل الوطنية لتحصيل ديون جهات التمويل"
-              className="w-56 drop-shadow-2xl md:w-80"
+              className="float-slow relative w-48 md:w-72"
               width={512}
               height={446}
             />
           </Reveal>
         </div>
       </section>
+
 
       <Section>
         <SectionTitle kicker="التوجه الاستراتيجي والثقافي" title={strategy.intro} />
