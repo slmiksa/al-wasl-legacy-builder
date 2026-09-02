@@ -29,7 +29,7 @@ function Careers() {
       <Section>
         <div className="grid gap-6 md:grid-cols-3">
           {list.map((j, i) => (
-            <Reveal key={i} delay={i * 80} className="rounded-xl border border-border bg-card p-8">
+            <Reveal key={i} delay={i * 80} className="soft-card p-8">
               <h2 className="text-base text-gold">{j.title}</h2>
               {j.text && <p className="mt-3 text-sm leading-8 text-muted-foreground">{j.text}</p>}
             </Reveal>
@@ -39,7 +39,7 @@ function Careers() {
         {reasons.length > 0 && (
           <ul className="mt-12 grid gap-4 md:grid-cols-2">
             {reasons.map((r, i) => (
-              <Reveal as="li" key={i} delay={(i % 2) * 70} className="rounded-lg border border-border bg-secondary p-5 text-sm leading-8 text-muted-foreground">
+              <Reveal as="li" key={i} delay={(i % 2) * 70} className="soft-card p-5 text-sm leading-8 text-muted-foreground">
                 {typeof r === "string" ? r : `${r.title ?? ""} ${r.text ?? ""}`.trim()}
               </Reveal>
             ))}

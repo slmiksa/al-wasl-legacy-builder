@@ -8,7 +8,7 @@ export function SaudiMap() {
   const [active, setActive] = useState<string | null>(null);
 
   return (
-    <div className="relative w-full overflow-hidden rounded-xl border border-border bg-secondary p-4 md:p-8">
+    <div className="relative w-full overflow-hidden soft-card p-4 md:p-8">
       <svg viewBox={saudiViewBox} className="h-auto w-full" role="img" aria-label="خريطة فروع شركة الوصل الوطنية في المملكة العربية السعودية">
         {regions.map((d, i) => (
           <path

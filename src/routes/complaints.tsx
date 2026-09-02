@@ -25,7 +25,7 @@ function Complaints() {
       <Section>
         <div className="mx-auto grid max-w-4xl gap-10 md:grid-cols-[1fr_0.8fr]">
           <LeadForm subject="شكوى" />
-          <div className="rounded-xl border border-border bg-secondary p-7 text-sm leading-8 text-muted-foreground">
+          <div className="soft-card p-7 text-sm leading-8 text-muted-foreground">
             <p>يمكنك أيضًا التواصل معنا عبر:</p>
             <p className="mt-4">
               البريد: <a className="text-gold-deep" href={`mailto:${company.email}`}>{company.email}</a>

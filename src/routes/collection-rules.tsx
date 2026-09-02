@@ -17,7 +17,7 @@ export const Route = createFileRoute("/collection-rules")({
     <>
       <PageHero eyebrow="الضوابط والسياسات" title="قواعد تنظيم شركات تحصيل الديون" />
       <Section>
-        <object data="/docs/collection-rules.pdf" type="application/pdf" className="h-[80vh] w-full rounded-xl border border-border">
+        <object data="/docs/collection-rules.pdf" type="application/pdf" className="h-[80vh] w-full soft-card">
           <a className="text-gold-deep" href="/docs/collection-rules.pdf">تحميل الوثيقة (PDF)</a>
         </object>
       </Section>

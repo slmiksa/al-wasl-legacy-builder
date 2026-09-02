@@ -37,7 +37,7 @@ function About() {
       <Section>
         <div className="grid gap-6 md:grid-cols-2">
           {blocks.map((b, i) => (
-            <Reveal key={b.t} delay={(i % 2) * 80} className="rounded-xl border border-border bg-card p-8">
+            <Reveal key={b.t} delay={(i % 2) * 80} className="soft-card p-8">
               <h2 className="text-lg text-gold">{b.t}</h2>
               <p className="mt-4 text-sm leading-8 text-muted-foreground">{b.x}</p>
             </Reveal>
@@ -47,11 +47,11 @@ function About() {
       <Section muted>
         <SectionTitle kicker="التوجه الاستراتيجي والثقافي" title={strategy.intro} />
         <div className="mt-12 grid gap-6 md:grid-cols-3">
-          <Reveal className="rounded-xl border border-border bg-card p-8">
+          <Reveal className="soft-card p-8">
             <h2 className="text-lg text-gold">رؤيتنا</h2>
             <p className="mt-4 text-sm leading-8 text-muted-foreground">{strategy.vision}</p>
           </Reveal>
-          <Reveal delay={90} className="rounded-xl border border-border bg-card p-8">
+          <Reveal delay={90} className="soft-card p-8">
             <h2 className="text-lg text-gold">أهدافنا</h2>
             <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
               {strategy.goals.map((g) => (
@@ -62,7 +62,7 @@ function About() {
               ))}
             </ul>
           </Reveal>
-          <Reveal delay={180} className="rounded-xl border border-border bg-card p-8">
+          <Reveal delay={180} className="soft-card p-8">
             <h2 className="text-lg text-gold">رسالتنا</h2>
             <p className="mt-4 text-sm leading-8 text-muted-foreground">{strategy.mission}</p>
           </Reveal>

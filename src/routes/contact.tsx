@@ -26,7 +26,7 @@ function Contact() {
         <div className="grid gap-10 lg:grid-cols-[1fr_0.85fr]">
           <LeadForm subject="استفسار من الموقع" />
           <div className="grid gap-4">
-            <div className="rounded-xl border border-border bg-card p-7 text-sm leading-8 text-muted-foreground">
+            <div className="soft-card p-7 text-sm leading-8 text-muted-foreground">
               <h2 className="text-base text-gold">المقر الرئيسي</h2>
               <p className="mt-3">{company.address}</p>
               <p className="mt-3">
@@ -52,7 +52,7 @@ function Contact() {
                   href={o.map}
                   target="_blank"
                   rel="noreferrer"
-                  className="rounded-lg border border-border bg-secondary p-4 text-center text-sm text-ink transition-colors hover:border-gold"
+                  className="soft-card p-4 text-center text-sm text-ink transition-colors hover:border-gold"
                 >
                   {o.city}
                 </a>

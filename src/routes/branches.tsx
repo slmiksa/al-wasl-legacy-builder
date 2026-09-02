@@ -27,7 +27,7 @@ function Branches() {
         <SaudiMap />
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           {offices.map((o, i) => (
-            <Reveal key={o.city} delay={i * 90} className="rounded-xl border border-border bg-card p-8">
+            <Reveal key={o.city} delay={i * 90} className="soft-card p-8">
               <h2 className="text-lg text-gold">{o.city}</h2>
               <p className="mt-2 text-xs text-muted-foreground">{o.type}</p>
               <p className="mt-4 text-sm leading-8 text-muted-foreground">{o.address}</p>

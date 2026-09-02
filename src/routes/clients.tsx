@@ -25,7 +25,7 @@ function Clients() {
       <Section>
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
           {clients.map((c, i) => (
-            <Reveal key={c.name} delay={(i % 5) * 50} className="grid h-28 place-items-center rounded-lg border border-border bg-card p-4">
+            <Reveal key={c.name} delay={(i % 5) * 50} className="grid h-28 place-items-center soft-card p-4">
               <img src={c.img} alt={c.name} loading="lazy" className="max-h-16 w-auto object-contain" />
             </Reveal>
           ))}

@@ -25,7 +25,7 @@ function Services() {
       <Section>
         <div className="grid gap-6 md:grid-cols-2">
           {services.map((s, i) => (
-            <Reveal key={s.title} delay={(i % 2) * 80} className="rounded-xl border border-border bg-card p-8">
+            <Reveal key={s.title} delay={(i % 2) * 80} className="soft-card p-8">
               <h2 className="text-lg text-gold">{s.title}</h2>
               <p className="mt-4 text-sm leading-8 text-muted-foreground">{s.text}</p>
             </Reveal>

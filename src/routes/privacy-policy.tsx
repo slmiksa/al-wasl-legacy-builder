@@ -17,7 +17,7 @@ export const Route = createFileRoute("/privacy-policy")({
     <>
       <PageHero eyebrow="الضوابط والسياسات" title="سياسة الخصوصية" />
       <Section>
-        <object data="/docs/privacy-policy.pdf" type="application/pdf" className="h-[80vh] w-full rounded-xl border border-border">
+        <object data="/docs/privacy-policy.pdf" type="application/pdf" className="h-[80vh] w-full soft-card">
           <a className="text-gold-deep" href="/docs/privacy-policy.pdf">تحميل الوثيقة (PDF)</a>
         </object>
       </Section>

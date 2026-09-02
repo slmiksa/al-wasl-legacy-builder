@@ -99,11 +99,11 @@ function Index() {
       <Section>
         <SectionTitle kicker="التوجه الاستراتيجي والثقافي" title={strategy.intro} />
         <div className="mt-12 grid gap-6 md:grid-cols-3">
-          <Reveal className="rounded-xl border border-border bg-card p-8">
+          <Reveal className="soft-card p-8">
             <h3 className="text-lg text-gold">رؤيتنا</h3>
             <p className="mt-4 text-sm leading-8 text-muted-foreground">{strategy.vision}</p>
           </Reveal>
-          <Reveal delay={90} className="rounded-xl border border-border bg-card p-8">
+          <Reveal delay={90} className="soft-card p-8">
             <h3 className="text-lg text-gold">أهدافنا</h3>
             <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
               {strategy.goals.map((g) => (
@@ -114,7 +114,7 @@ function Index() {
               ))}
             </ul>
           </Reveal>
-          <Reveal delay={180} className="rounded-xl border border-border bg-card p-8">
+          <Reveal delay={180} className="soft-card p-8">
             <h3 className="text-lg text-gold">رسالتنا</h3>
             <p className="mt-4 text-sm leading-8 text-muted-foreground">{strategy.mission}</p>
           </Reveal>
@@ -129,7 +129,7 @@ function Index() {
         />
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {pillars.map((p, i) => (
-            <Reveal key={p.title} delay={i * 80} className="rounded-xl border border-border bg-card p-7">
+            <Reveal key={p.title} delay={i * 80} className="soft-card p-7">
               <span className="grid size-10 place-items-center rounded-md bg-accent text-sm font-semibold text-gold-deep">
                 {String(i + 1).padStart(2, "0")}
               </span>
@@ -156,7 +156,7 @@ function Index() {
         <SectionTitle kicker="إنجازات شركة الوصل الوطنية" title="تقدير مستمر من شركائنا وعملائنا" text={achievementsIntro} />
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {achievements.map((a, i) => (
-            <Reveal key={a.text} delay={(i % 3) * 80} className="overflow-hidden rounded-xl border border-border bg-card">
+            <Reveal key={a.text} delay={(i % 3) * 80} className="overflow-hidden soft-card">
               {a.img ? (
                 <img src={a.img} alt={a.title} loading="lazy" className="h-52 w-full object-cover" />
               ) : (
@@ -173,7 +173,7 @@ function Index() {
         <h3 className="mt-16 text-lg text-ink">انجازات فريق شركة الوصل الوطنية</h3>
         <ul className="mt-6 grid gap-4 md:grid-cols-2">
           {teamAchievements.map((t, i) => (
-            <Reveal as="li" key={t} delay={i * 60} className="rounded-lg border border-border bg-secondary p-5 text-sm leading-8 text-muted-foreground">
+            <Reveal as="li" key={t} delay={i * 60} className="soft-card p-5 text-sm leading-8 text-muted-foreground">
               {t}
             </Reveal>
           ))}
@@ -184,7 +184,7 @@ function Index() {
         <SectionTitle kicker="اعضاء مجلس الإدارة" title="قيادة تقود التميز" center />
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           {board.map((b, i) => (
-            <Reveal key={b.name} delay={i * 90} className="rounded-xl border border-border bg-card p-8 text-center">
+            <Reveal key={b.name} delay={i * 90} className="soft-card p-8 text-center">
               <Avatar src={b.img} name={b.name} className="mx-auto size-28" />
               <h3 className="mt-5 text-base text-ink">{b.name}</h3>
               <p className="mt-1 text-sm text-gold">{b.role}</p>
@@ -198,7 +198,7 @@ function Index() {
         <SectionTitle kicker="فريق الإدارة" title="خبرات متخصصة في كل إدارة" center />
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {management.map((m, i) => (
-            <Reveal key={m.name + m.role} delay={(i % 3) * 70} className="flex items-center gap-4 rounded-xl border border-border bg-card p-6">
+            <Reveal key={m.name + m.role} delay={(i % 3) * 70} className="flex items-center gap-4 soft-card p-6">
               <Avatar src={m.img} name={m.name} className="size-16 shrink-0" />
               <div>
                 <h3 className="text-sm text-ink">{m.name}</h3>
@@ -211,7 +211,7 @@ function Index() {
         <h3 className="mt-16 text-lg text-ink">إدارة الفروع</h3>
         <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {branchTeam.map((m, i) => (
-            <Reveal key={m.name} delay={i * 80} className="flex items-center gap-4 rounded-xl border border-border bg-card p-6">
+            <Reveal key={m.name} delay={i * 80} className="flex items-center gap-4 soft-card p-6">
               <Avatar src={m.img} name={m.name} className="size-16 shrink-0" />
               <div>
                 <h3 className="text-sm text-ink">{m.name}</h3>
@@ -226,7 +226,7 @@ function Index() {
         <SectionTitle kicker="عملاؤنا" title="نفخر بثقة أبرز الجهات التمويلية والمصرفية" center />
         <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
           {clients.map((c, i) => (
-            <Reveal key={c.name} delay={(i % 6) * 50} className="grid h-24 place-items-center rounded-lg border border-border bg-card p-4">
+            <Reveal key={c.name} delay={(i % 6) * 50} className="grid h-24 place-items-center soft-card p-4">
               <img src={c.img} alt={c.name} loading="lazy" className="max-h-14 w-auto object-contain" />
             </Reveal>
           ))}
