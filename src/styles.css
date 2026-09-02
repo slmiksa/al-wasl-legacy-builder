@@ -246,10 +246,10 @@
 @keyframes float-slow {
   0%,
   100% {
-    transform: translateY(0) rotate(0deg);
+    transform: translate(-50%, -50%);
   }
   50% {
-    transform: translateY(-14px) rotate(3deg);
+    transform: translate(-50%, calc(-50% - 12px));
   }
 }
 
