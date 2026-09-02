@@ -13,22 +13,17 @@ export function PageHero({
   text?: string;
 }) {
   return (
-    <section className="surface-dark relative overflow-hidden">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-[0.07]"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle at 15% 20%, var(--gold-soft) 0, transparent 45%), radial-gradient(circle at 85% 80%, var(--gold) 0, transparent 45%)",
-        }}
-      />
-      <div className="relative mx-auto max-w-7xl px-5 py-16 md:py-24">
+    <section className="hero-canvas relative overflow-hidden">
+      <div aria-hidden className="dot-grid pointer-events-none absolute inset-0 opacity-40" />
+      <div className="relative mx-auto max-w-7xl px-5 pb-16 pt-14 md:pb-24 md:pt-20">
         {eyebrow && (
-          <p className="mb-3 text-xs font-medium tracking-[0.25em] text-gold-soft">{eyebrow}</p>
+          <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-gold/20 bg-card/70 px-4 py-1.5 text-[11px] font-semibold tracking-[0.18em] text-gold-deep backdrop-blur">
+            <span className="size-1.5 rounded-full bg-gold" />
+            {eyebrow}
+          </p>
         )}
-        <h1 className="max-w-3xl text-2xl leading-[1.5] md:text-4xl">{title}</h1>
-        {text && <p className="mt-5 max-w-2xl text-sm leading-8 text-white/70 md:text-base">{text}</p>}
-        <div className="mt-8 h-px w-40 gold-rule" />
+        <h1 className="max-w-3xl text-2xl font-bold leading-[1.5] text-ink md:text-[2.6rem]">{title}</h1>
+        {text && <p className="mt-5 max-w-2xl text-sm leading-8 text-muted-foreground md:text-base">{text}</p>}
       </div>
     </section>
   );
@@ -50,9 +45,19 @@ export function SectionTitle({
   return (
     <Reveal className={cn("max-w-3xl", center && "mx-auto text-center")}>
       {kicker && (
-        <p className="mb-3 text-xs font-medium tracking-[0.22em] text-gold">{kicker}</p>
+        <p
+          className={cn(
+            "mb-4 inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-[11px] font-semibold tracking-[0.16em]",
+            light
+              ? "border-white/15 bg-white/5 text-gold-soft"
+              : "border-gold/20 bg-card/70 text-gold-deep",
+          )}
+        >
+          <span className="size-1.5 rounded-full bg-gold" />
+          {kicker}
+        </p>
       )}
-      <h2 className={cn("text-xl leading-[1.6] md:text-3xl", light ? "text-white" : "text-ink")}>
+      <h2 className={cn("text-xl font-bold leading-[1.6] md:text-3xl", light ? "text-white" : "text-ink")}>
         {title}
       </h2>
       {text && (
@@ -60,10 +65,10 @@ export function SectionTitle({
           {text}
         </p>
       )}
-      <div className={cn("mt-6 h-px w-28 gold-rule", center && "mx-auto")} />
     </Reveal>
   );
 }
+
 
 export function Section({
   children,
