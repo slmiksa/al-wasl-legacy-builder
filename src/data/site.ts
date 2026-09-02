@@ -289,8 +289,8 @@ export const offices = [
     address: "مركز الورود طريق الأمير ماجد",
     full: "مركز الورود التجاري ، 6892 ، 4214 الطابق الثاني ، مكتب رقم: 205 ، جدة 23224.",
     map: "https://goo.gl/maps/X8KBErYnwDHQPkQk7",
-    x: 22,
-    y: 62,
+    x: 21,
+    y: 70.6,
   },
   {
     city: "الرياض",
@@ -298,8 +298,8 @@ export const offices = [
     address: "شارع العليا ، مقابل. برج المملكة",
     full: "شارع العليا ، مقابل برج المملكة ، الرياض.",
     map: "https://maps.app.goo.gl/b1YjyfCUeqdVmVmo6",
-    x: 52,
-    y: 47,
+    x: 56.9,
+    y: 50.7,
   },
   {
     city: "الدمام",
@@ -307,8 +307,8 @@ export const offices = [
     address: "عمارة العليان ، حي النورس",
     full: "عمارة العليان ، حي النورس ، الدمام.",
     map: "https://maps.app.goo.gl/vq5VnZzA684FJr6T8",
-    x: 74,
-    y: 34,
+    x: 73.9,
+    y: 39.9,
   },
 ];
 
