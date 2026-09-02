@@ -108,7 +108,7 @@ export function Header() {
               href={company.whatsapp}
               target="_blank"
               rel="noreferrer"
-              className="hidden rounded-full bg-gold px-5 py-2.5 text-[13px] font-medium text-primary-foreground shadow-[0_16px_34px_-20px_rgba(151,124,59,1)] transition-colors hover:bg-gold-deep md:inline-flex"
+              className="hidden whitespace-nowrap rounded-full bg-gold px-5 py-2.5 text-[13px] font-medium text-primary-foreground shadow-[0_16px_34px_-20px_rgba(151,124,59,1)] transition-colors hover:bg-gold-deep md:inline-flex"
             >
               تواصل عبر واتساب
             </a>
