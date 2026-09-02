@@ -19,7 +19,7 @@ export const Route = createFileRoute("/events")({
 });
 
 function Events() {
-  const list = events as Array<Record<string, any>>;
+  const list = events as Array<{ img?: string; title?: string; date?: string; text?: string }>;
   const gallery = eventGallery as Array<any>;
 
   return (
