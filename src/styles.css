@@ -6,8 +6,10 @@
 
 /*
  * Alwasl National — design system
- * Brand gold #977C3B (extracted from the official logo), ink #111111, white.
- * Typography: Readex Pro (same family used on the current website).
+ * Brand gold #977C3B (extracted from the official logo), ink #111111.
+ * Layout language follows the jebaya.com.sa style: airy tinted canvas,
+ * floating pill navigation, soft rounded cards, dotted grid backdrops.
+ * Typography: Tajawal.
  */
 
 @theme inline {
@@ -17,8 +19,9 @@
   --radius-xl: calc(var(--radius) + 4px);
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-3xl: calc(var(--radius) + 12px);
-  --font-sans: "Readex Pro", "Segoe UI", Tahoma, sans-serif;
-  --font-display: "Readex Pro", "Segoe UI", Tahoma, sans-serif;
+  --font-sans: "Tajawal", "Segoe UI", Tahoma, sans-serif;
+  --font-display: "Tajawal", "Segoe UI", Tahoma, sans-serif;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
