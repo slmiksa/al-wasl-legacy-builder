@@ -72,9 +72,12 @@ function Index() {
             </div>
           </Reveal>
 
-          <Reveal delay={120} className="relative grid place-items-center">
-            <div aria-hidden className="absolute inset-0 grid place-items-center">
-              <div className="spin-very-slow relative size-[300px] md:size-[430px]">
+          <Reveal delay={120} className="flex justify-center">
+            <div className="relative size-[300px] md:size-[440px]">
+              <div
+                aria-hidden
+                className="spin-very-slow absolute left-1/2 top-1/2 size-full -translate-x-1/2 -translate-y-1/2"
+              >
                 {[0, 18, 36, 54].map((deg) => (
                   <span
                     key={deg}
@@ -83,14 +86,14 @@ function Index() {
                   />
                 ))}
               </div>
+              <img
+                src={company.logo}
+                alt="شعار شركة الوصل الوطنية لتحصيل ديون جهات التمويل"
+                className="float-slow absolute left-1/2 top-1/2 w-44 md:w-64"
+                width={512}
+                height={446}
+              />
             </div>
-            <img
-              src={company.logo}
-              alt="شعار شركة الوصل الوطنية لتحصيل ديون جهات التمويل"
-              className="float-slow relative w-48 md:w-72"
-              width={512}
-              height={446}
-            />
           </Reveal>
         </div>
       </section>
