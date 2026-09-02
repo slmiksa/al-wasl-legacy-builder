@@ -130,7 +130,7 @@ function Index() {
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {pillars.map((p, i) => (
             <Reveal key={p.title} delay={i * 80} className="soft-card p-7">
-              <span className="grid size-10 place-items-center rounded-md bg-accent text-sm font-semibold text-gold-deep">
+              <span className="grid size-10 place-items-center rounded-2xl bg-accent text-sm font-semibold text-gold-deep">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <h3 className="mt-5 text-base text-ink">{p.title}</h3>

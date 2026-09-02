@@ -35,7 +35,7 @@ function Branches() {
                 href={o.map}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-5 inline-flex rounded-md border border-gold px-5 py-2 text-sm text-gold-deep transition-colors hover:bg-gold hover:text-primary-foreground"
+                className="mt-5 inline-flex rounded-full border border-gold px-5 py-2 text-sm text-gold-deep transition-colors hover:bg-gold hover:text-primary-foreground"
               >
                 عرض على الخريطة
               </a>

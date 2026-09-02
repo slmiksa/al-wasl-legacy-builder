@@ -5,7 +5,7 @@ export function LeadForm({ withCv = false, subject }: { withCv?: boolean; subjec
   const [sent, setSent] = useState(false);
 
   const field =
-    "w-full rounded-md border border-input bg-background px-4 py-3 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-gold";
+    "w-full rounded-2xl border border-gold/15 bg-background px-4 py-3 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-gold";
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
