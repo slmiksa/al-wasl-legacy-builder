@@ -83,20 +83,32 @@ export function Section({
   muted?: boolean;
   id?: string;
 }) {
+  if (dark) {
+    return (
+      <section id={id} className={cn("px-4 py-8 md:py-12", className)}>
+        <div className="surface-dark relative overflow-hidden rounded-[2rem] px-5 py-16 md:rounded-[2.5rem] md:py-24">
+          <div aria-hidden className="dot-grid pointer-events-none absolute inset-0 opacity-25" />
+          <div className="relative mx-auto max-w-7xl">{children}</div>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section
       id={id}
       className={cn(
-        "py-16 md:py-24",
-        dark && "surface-dark",
-        muted && !dark && "bg-secondary",
+        "relative py-16 md:py-24",
+        muted && "bg-secondary/60",
         className,
       )}
     >
-      <div className="mx-auto max-w-7xl px-5">{children}</div>
+      {muted && <div aria-hidden className="dot-grid pointer-events-none absolute inset-0 opacity-25" />}
+      <div className="relative mx-auto max-w-7xl px-5">{children}</div>
     </section>
   );
 }
+
 
 /** Placeholder used where the original site's image is no longer available. */
 export function BrandFrame({ className, label }: { className?: string; label?: string }) {
