@@ -29,7 +29,7 @@ function En() {
           </p>
           <Link
             to="/"
-            className="mt-9 inline-flex rounded-md bg-gold px-7 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-gold-deep"
+            className="mt-9 inline-flex rounded-full bg-gold px-7 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-gold-deep"
           >
             النسخة العربية
           </Link>

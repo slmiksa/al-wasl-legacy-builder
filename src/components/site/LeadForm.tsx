@@ -38,7 +38,7 @@ export function LeadForm({ withCv = false, subject }: { withCv?: boolean; subjec
       )}
       <button
         type="submit"
-        className="justify-self-start rounded-md bg-gold px-8 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-gold-deep"
+        className="justify-self-start rounded-full bg-gold px-8 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-gold-deep"
       >
         إرسال
       </button>
