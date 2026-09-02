@@ -24,7 +24,7 @@ export function Header() {
   }, [open]);
 
   const pillLink =
-    "rounded-full px-4 py-2 text-[13px] font-medium text-ink-soft transition-all hover:bg-background hover:text-gold-deep";
+    "whitespace-nowrap rounded-full px-3 py-2 text-[12.5px] font-medium leading-none text-ink-soft transition-all hover:bg-background hover:text-gold-deep";
 
   return (
     <>
@@ -44,7 +44,7 @@ export function Header() {
           {/* floating pill nav */}
           <nav
             className={cn(
-              "hidden items-center gap-1 rounded-full border border-gold/15 bg-secondary/80 p-1.5 backdrop-blur-xl transition-shadow xl:flex",
+              "hidden items-center gap-0.5 rounded-full border border-gold/15 bg-secondary/80 p-1.5 backdrop-blur-xl transition-shadow xl:flex",
               scrolled && "shadow-[0_14px_40px_-26px_rgba(110,89,38,0.85)]",
             )}
           >
@@ -55,7 +55,7 @@ export function Header() {
                 className={pillLink}
                 activeProps={{
                   className:
-                    "rounded-full bg-background px-4 py-2 text-[13px] font-semibold text-gold-deep shadow-[0_6px_18px_-10px_rgba(110,89,38,0.8)]",
+                    "whitespace-nowrap rounded-full bg-background px-3 py-2 text-[12.5px] font-semibold leading-none text-gold-deep shadow-[0_6px_18px_-10px_rgba(110,89,38,0.8)]",
                 }}
                 activeOptions={{ exact: n.to === "/" }}
               >
@@ -68,7 +68,7 @@ export function Header() {
               onMouseLeave={() => setPoliciesOpen(false)}
             >
               <button className={cn(pillLink, "flex items-center gap-1")} type="button">
-                السياسات والضوابط
+                <span className="whitespace-nowrap">السياسات والضوابط</span>
                 <ChevronDown className="size-3.5" />
               </button>
               {policiesOpen && (
@@ -91,14 +91,14 @@ export function Header() {
           <div className="flex items-center gap-2">
             <Link
               to="/en"
-              className="hidden items-center gap-2 rounded-full border border-gold/20 bg-secondary/80 px-4 py-2 text-[12px] font-semibold text-gold-deep backdrop-blur-xl transition-colors hover:bg-background md:inline-flex"
+              className="hidden items-center gap-2 rounded-full border border-gold/20 bg-secondary/80 px-4 py-2 text-[12px] font-semibold text-gold-deep backdrop-blur-xl transition-colors hover:bg-background md:inline-flex xl:hidden 2xl:inline-flex"
             >
               <Globe className="size-3.5" />
               English
             </Link>
             <a
               href={`tel:${company.unified}`}
-              className="hidden items-center gap-2 rounded-full border border-gold/20 bg-secondary/80 px-4 py-2 text-[12px] font-semibold text-ink-soft backdrop-blur-xl transition-colors hover:text-gold-deep lg:inline-flex"
+              className="hidden items-center gap-2 rounded-full border border-gold/20 bg-secondary/80 px-4 py-2 text-[12px] font-semibold text-ink-soft backdrop-blur-xl transition-colors hover:text-gold-deep 2xl:inline-flex"
               dir="ltr"
             >
               <Phone className="size-3.5 text-gold" />
