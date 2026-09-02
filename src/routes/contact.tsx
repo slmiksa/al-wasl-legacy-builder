@@ -33,15 +33,15 @@ function Contact() {
                 البريد: <a className="text-gold-deep" href={`mailto:${company.email}`}>{company.email}</a>
               </p>
               <p>
-                الهاتف: <a className="text-gold-deep" href={`tel:${company.phone}`}>{company.phone}</a>
+                الهاتف: <a className="text-gold-deep" href={`tel:${company.unified}`}>{company.unified}</a>
               </p>
               <p>
-                الرقم المجاني: <a className="text-gold-deep" href={`tel:${company.tollFree}`}>{company.tollFree}</a>
+                الرقم المجاني: <a className="text-gold-deep" href={`tel:${company.toll}`}>{company.toll}</a>
               </p>
               <p>
                 واتساب:{" "}
                 <a className="text-gold-deep" href={company.whatsapp} target="_blank" rel="noreferrer">
-                  {company.phone}
+                  {company.unified}
                 </a>
               </p>
             </div>

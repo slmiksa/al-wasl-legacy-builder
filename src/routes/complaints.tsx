@@ -31,10 +31,10 @@ function Complaints() {
               البريد: <a className="text-gold-deep" href={`mailto:${company.email}`}>{company.email}</a>
             </p>
             <p className="mt-2">
-              الهاتف: <a className="text-gold-deep" href={`tel:${company.phone}`}>{company.phone}</a>
+              الهاتف: <a className="text-gold-deep" href={`tel:${company.unified}`}>{company.unified}</a>
             </p>
             <p className="mt-2">
-              الرقم المجاني: <a className="text-gold-deep" href={`tel:${company.tollFree}`}>{company.tollFree}</a>
+              الرقم المجاني: <a className="text-gold-deep" href={`tel:${company.toll}`}>{company.toll}</a>
             </p>
           </div>
         </div>

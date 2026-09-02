@@ -48,7 +48,7 @@ function En() {
       <footer className="border-t border-border py-10 text-center text-sm text-muted-foreground">
         <p>{company.address}</p>
         <p className="mt-2">
-          <a className="text-gold-deep" href={`mailto:${company.email}`}>{company.email}</a> · {company.phone}
+          <a className="text-gold-deep" href={`mailto:${company.email}`}>{company.email}</a> · {company.unified}
         </p>
       </footer>
     </div>
