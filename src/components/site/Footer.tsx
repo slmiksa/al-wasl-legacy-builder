@@ -4,7 +4,7 @@ import { company, nav, policyNav } from "@/data/site";
 
 export function Footer() {
   return (
-    <footer className="surface-dark mt-24">
+    <footer className="surface-dark relative mt-24 overflow-hidden rounded-t-[2.5rem]">
       <div className="h-px w-full gold-rule" />
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 md:grid-cols-[1.2fr_1fr_1.4fr]">
         <div>

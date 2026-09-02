@@ -29,7 +29,7 @@ function En() {
           </p>
           <Link
             to="/"
-            className="mt-9 inline-flex rounded-md bg-gold px-7 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-gold-deep"
+            className="mt-9 inline-flex rounded-full bg-gold px-7 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-gold-deep"
           >
             النسخة العربية
           </Link>
@@ -38,7 +38,7 @@ function En() {
 
       <section className="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-5 py-16 md:grid-cols-3 lg:grid-cols-6">
         {stats.map((s) => (
-          <div key={s.label} className="rounded-xl border border-border bg-card p-6 text-center">
+          <div key={s.label} className="soft-card p-6 text-center">
             <p className="text-xl font-semibold text-gold-deep">{s.value}</p>
             <p className="mt-2 text-xs text-muted-foreground">{s.label}</p>
           </div>

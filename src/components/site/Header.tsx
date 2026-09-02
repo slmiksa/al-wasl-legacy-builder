@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Menu, X, Phone, ChevronDown } from "lucide-react";
+import { Menu, X, Phone, ChevronDown, Globe } from "lucide-react";
 import { company, nav, policyNav } from "@/data/site";
 import { cn } from "@/lib/utils";
 
@@ -23,57 +23,40 @@ export function Header() {
     };
   }, [open]);
 
-  const linkClass =
-    "relative py-2 text-[13px] font-medium text-ink-soft transition-colors hover:text-gold";
+  const pillLink =
+    "rounded-full px-4 py-2 text-[13px] font-medium text-ink-soft transition-all hover:bg-background hover:text-gold-deep";
 
   return (
     <>
-      <div className="surface-dark hidden md:block">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-2 text-[12px]">
-          <div className="flex items-center gap-5">
-            <a href={`tel:${company.unified}`} className="flex items-center gap-2 hover:text-gold-soft">
-              <Phone className="size-3.5 text-gold-soft" />
-              <span>الرقم الموحد {company.unified}</span>
-            </a>
-            <a href={`tel:${company.toll}`} className="hidden lg:flex items-center gap-2 hover:text-gold-soft">
-              <span>الرقم المجاني {company.toll}</span>
-            </a>
-          </div>
-          <div className="flex items-center gap-5">
-            <a href={`mailto:${company.email}`} className="hover:text-gold-soft">
-              {company.email}
-            </a>
-            <Link to="/en" className="rounded-sm border border-white/25 px-2.5 py-1 hover:border-gold-soft hover:text-gold-soft">
-              English
-            </Link>
-          </div>
-        </div>
-      </div>
-
-      <header
-        className={cn(
-          "sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-md transition-shadow",
-          scrolled && "shadow-[0_6px_28px_-18px_rgba(17,17,17,0.55)]",
-        )}
-      >
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3">
+      <header className="sticky top-0 z-50 pt-3 md:pt-5">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4">
+          {/* logo */}
           <Link to="/" className="flex shrink-0 items-center gap-3">
             <img
               src={company.logo}
               alt="شعار شركة الوصل الوطنية لتحصيل ديون جهات التمويل"
-              className="h-12 w-auto md:h-14"
+              className="h-11 w-auto md:h-14"
               width={128}
               height={112}
             />
           </Link>
 
-          <nav className="hidden items-center gap-6 xl:flex">
+          {/* floating pill nav */}
+          <nav
+            className={cn(
+              "hidden items-center gap-1 rounded-full border border-gold/15 bg-secondary/80 p-1.5 backdrop-blur-xl transition-shadow xl:flex",
+              scrolled && "shadow-[0_14px_40px_-26px_rgba(110,89,38,0.85)]",
+            )}
+          >
             {nav.map((n) => (
               <Link
                 key={n.to}
                 to={n.to}
-                className={linkClass}
-                activeProps={{ className: "text-gold after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:bg-gold" }}
+                className={pillLink}
+                activeProps={{
+                  className:
+                    "rounded-full bg-background px-4 py-2 text-[13px] font-semibold text-gold-deep shadow-[0_6px_18px_-10px_rgba(110,89,38,0.8)]",
+                }}
                 activeOptions={{ exact: n.to === "/" }}
               >
                 {n.label}
@@ -84,17 +67,17 @@ export function Header() {
               onMouseEnter={() => setPoliciesOpen(true)}
               onMouseLeave={() => setPoliciesOpen(false)}
             >
-              <button className={cn(linkClass, "flex items-center gap-1")} type="button">
+              <button className={cn(pillLink, "flex items-center gap-1")} type="button">
                 السياسات والضوابط
                 <ChevronDown className="size-3.5" />
               </button>
               {policiesOpen && (
-                <div className="absolute end-0 top-full w-72 rounded-md border border-border bg-card p-2 shadow-xl">
+                <div className="absolute end-0 top-full w-72 rounded-2xl border border-gold/15 bg-card p-2 shadow-2xl">
                   {policyNav.map((p) => (
                     <Link
                       key={p.to}
                       to={p.to}
-                      className="block rounded px-3 py-2 text-[13px] text-ink-soft transition-colors hover:bg-accent hover:text-gold-deep"
+                      className="block rounded-xl px-3 py-2 text-[13px] text-ink-soft transition-colors hover:bg-accent hover:text-gold-deep"
                     >
                       {p.label}
                     </Link>
@@ -104,12 +87,28 @@ export function Header() {
             </div>
           </nav>
 
+          {/* utility side */}
           <div className="flex items-center gap-2">
+            <Link
+              to="/en"
+              className="hidden items-center gap-2 rounded-full border border-gold/20 bg-secondary/80 px-4 py-2 text-[12px] font-semibold text-gold-deep backdrop-blur-xl transition-colors hover:bg-background md:inline-flex"
+            >
+              <Globe className="size-3.5" />
+              English
+            </Link>
+            <a
+              href={`tel:${company.unified}`}
+              className="hidden items-center gap-2 rounded-full border border-gold/20 bg-secondary/80 px-4 py-2 text-[12px] font-semibold text-ink-soft backdrop-blur-xl transition-colors hover:text-gold-deep lg:inline-flex"
+              dir="ltr"
+            >
+              <Phone className="size-3.5 text-gold" />
+              {company.unified}
+            </a>
             <a
               href={company.whatsapp}
               target="_blank"
               rel="noreferrer"
-              className="hidden rounded-md bg-gold px-4 py-2.5 text-[13px] font-medium text-primary-foreground transition-colors hover:bg-gold-deep md:inline-flex"
+              className="hidden whitespace-nowrap rounded-full bg-gold px-5 py-2.5 text-[13px] font-medium text-primary-foreground shadow-[0_16px_34px_-20px_rgba(151,124,59,1)] transition-colors hover:bg-gold-deep md:inline-flex"
             >
               تواصل عبر واتساب
             </a>
@@ -117,7 +116,7 @@ export function Header() {
               type="button"
               onClick={() => setOpen((v) => !v)}
               aria-label="القائمة"
-              className="inline-flex size-10 items-center justify-center rounded-md border border-border text-ink xl:hidden"
+              className="inline-flex size-11 items-center justify-center rounded-full border border-gold/20 bg-secondary/80 text-ink backdrop-blur-xl xl:hidden"
             >
               {open ? <X className="size-5" /> : <Menu className="size-5" />}
             </button>
@@ -126,15 +125,15 @@ export function Header() {
       </header>
 
       {open && (
-        <div className="fixed inset-0 top-0 z-40 overflow-y-auto bg-background pt-24 xl:hidden">
-          <nav className="mx-auto flex max-w-7xl flex-col px-5 pb-16">
+        <div className="fixed inset-0 top-0 z-40 overflow-y-auto bg-background/97 pt-28 backdrop-blur-xl xl:hidden">
+          <nav className="mx-auto flex max-w-7xl flex-col gap-1.5 px-5 pb-16">
             {nav.map((n) => (
               <Link
                 key={n.to}
                 to={n.to}
                 onClick={() => setOpen(false)}
-                className="border-b border-border py-4 text-base text-ink transition-colors hover:text-gold"
-                activeProps={{ className: "text-gold" }}
+                className="rounded-2xl bg-secondary/70 px-5 py-4 text-base text-ink transition-colors hover:text-gold"
+                activeProps={{ className: "text-gold-deep font-semibold" }}
                 activeOptions={{ exact: n.to === "/" }}
               >
                 {n.label}
@@ -145,7 +144,7 @@ export function Header() {
                 key={p.to}
                 to={p.to}
                 onClick={() => setOpen(false)}
-                className="border-b border-border py-4 text-sm text-muted-foreground transition-colors hover:text-gold"
+                className="rounded-2xl px-5 py-3.5 text-sm text-muted-foreground transition-colors hover:text-gold"
               >
                 {p.label}
               </Link>
@@ -153,7 +152,7 @@ export function Header() {
             <Link
               to="/en"
               onClick={() => setOpen(false)}
-              className="border-b border-border py-4 text-sm text-muted-foreground"
+              className="mt-2 rounded-full border border-gold/25 px-5 py-3 text-center text-sm font-semibold text-gold-deep"
             >
               English
             </Link>

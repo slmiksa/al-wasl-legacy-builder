@@ -5,7 +5,7 @@ export function LeadForm({ withCv = false, subject }: { withCv?: boolean; subjec
   const [sent, setSent] = useState(false);
 
   const field =
-    "w-full rounded-md border border-input bg-background px-4 py-3 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-gold";
+    "w-full rounded-2xl border border-gold/15 bg-background px-4 py-3 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-gold";
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -38,7 +38,7 @@ export function LeadForm({ withCv = false, subject }: { withCv?: boolean; subjec
       )}
       <button
         type="submit"
-        className="justify-self-start rounded-md bg-gold px-8 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-gold-deep"
+        className="justify-self-start rounded-full bg-gold px-8 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-gold-deep"
       >
         إرسال
       </button>

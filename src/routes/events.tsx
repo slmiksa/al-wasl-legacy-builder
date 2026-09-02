@@ -28,7 +28,7 @@ function Events() {
       <Section>
         <div className="grid gap-6 md:grid-cols-2">
           {list.map((e, i) => (
-            <Reveal key={i} delay={(i % 2) * 80} className="overflow-hidden rounded-xl border border-border bg-card">
+            <Reveal key={i} delay={(i % 2) * 80} className="overflow-hidden soft-card">
               {e.img && <img src={e.img} alt={e.title ?? "فعالية"} loading="lazy" className="h-56 w-full object-cover" />}
               <div className="p-7">
                 {e.title && <h2 className="text-base text-gold">{e.title}</h2>}
@@ -47,7 +47,7 @@ function Events() {
                   src={typeof g === "string" ? g : g.img}
                   alt={typeof g === "string" ? "صورة من فعاليات الوصل الوطنية" : (g.alt ?? "صورة من فعاليات الوصل الوطنية")}
                   loading="lazy"
-                  className="h-44 w-full rounded-lg border border-border object-cover"
+                  className="h-44 w-full soft-card object-cover"
                 />
               </Reveal>
             ))}
