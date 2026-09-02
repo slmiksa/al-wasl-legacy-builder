@@ -58,12 +58,13 @@
 }
 
 :root {
-  --radius: 0.5rem;
+  --radius: 1rem;
 
-  /* #FFFFFF */
-  --background: oklch(1 0 0);
+  /* airy tinted canvas (jebaya-style), warmed toward the brand gold */
+  --background: oklch(0.985 0.006 90);
   /* #111111 */
   --foreground: oklch(0.181 0 0);
+
 
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.181 0 0);
