@@ -56,7 +56,7 @@ function EventDetail() {
           <img
             src={event.cover}
             alt={event.title}
-            className="w-full soft-card object-cover"
+            className="max-h-[520px] w-full soft-card object-cover"
             loading="eager"
           />
           {event.text && (
