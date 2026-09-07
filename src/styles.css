@@ -72,7 +72,7 @@
   --popover-foreground: oklch(0.181 0 0);
 
   /* brand gold #977C3B */
-  --gold: oklch(0.585 0.084 84.5);
+  --gold: oklch(0.53 0.09 84.5);
   /* lighter gold highlight #C9A961 */
   --gold-soft: oklch(0.735 0.083 85.5);
   /* deep gold #6E5926 */
@@ -87,7 +87,7 @@
   --secondary: oklch(0.968 0.005 85);
   --secondary-foreground: oklch(0.181 0 0);
   --muted: oklch(0.968 0.004 85);
-  --muted-foreground: oklch(0.5 0.008 85);
+  --muted-foreground: oklch(0.4 0.01 85);
   --accent: oklch(0.955 0.018 85);
   --accent-foreground: oklch(0.45 0.072 84);
   --destructive: oklch(0.577 0.245 27.325);
@@ -119,7 +119,7 @@
   --secondary: oklch(0.26 0 0);
   --secondary-foreground: oklch(0.97 0 0);
   --muted: oklch(0.26 0 0);
-  --muted-foreground: oklch(0.72 0 0);
+  --muted-foreground: oklch(0.8 0 0);
   --accent: oklch(0.3 0.02 85);
   --accent-foreground: oklch(0.97 0 0);
   --border: oklch(1 0 0 / 12%);
