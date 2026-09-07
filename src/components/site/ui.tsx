@@ -115,7 +115,7 @@ export function BrandFrame({ className, label }: { className?: string; label?: s
   return (
     <div
       className={cn(
-        "grid place-items-center overflow-hidden bg-secondary text-center",
+        "grid place-items-center overflow-hidden bg-gradient-to-b from-accent to-secondary text-center",
         className,
       )}
     >
