@@ -18,7 +18,7 @@ export function Footer() {
               loading="lazy"
             />
           </Link>
-          <p className="mt-4 max-w-xs text-sm leading-7 text-white/70">
+          <p className="mt-4 max-w-xs text-sm leading-7 text-white/80">
             {company.name} — شركة سعودية تعمل تحت إشراف وتنظيم البنك المركزي السعودي.
           </p>
           <div className="mt-5 flex items-center gap-3">

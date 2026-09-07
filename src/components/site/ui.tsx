@@ -61,7 +61,7 @@ export function SectionTitle({
         {title}
       </h2>
       {text && (
-        <p className={cn("mt-4 text-sm leading-8 md:text-[15px]", light ? "text-white/70" : "text-muted-foreground")}>
+        <p className={cn("mt-4 text-sm leading-8 md:text-[15px]", light ? "text-white/85" : "text-muted-foreground")}>
           {text}
         </p>
       )}
@@ -124,10 +124,10 @@ export function BrandFrame({ className, label }: { className?: string; label?: s
           src={company.logo}
           alt=""
           aria-hidden
-          className="mx-auto h-14 w-auto opacity-30"
+          className="mx-auto h-14 w-auto opacity-70"
           loading="lazy"
         />
-        {label && <p className="mt-3 text-[11px] leading-6 text-muted-foreground">{label}</p>}
+        {label && <p className="mt-3 text-xs leading-6 text-muted-foreground">{label}</p>}
       </div>
     </div>
   );
