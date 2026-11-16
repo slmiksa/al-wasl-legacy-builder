@@ -16,9 +16,9 @@ export function WhatsAppFab() {
       target="_blank"
       rel="noreferrer"
       aria-label="تواصل معنا عبر واتساب"
-      className="fixed bottom-6 start-6 z-50 grid size-14 place-items-center rounded-full bg-[#25D366] text-white shadow-[0_18px_40px_-14px_rgba(37,211,102,0.75)] transition-transform hover:scale-105"
+      className="fixed bottom-4 start-4 z-50 grid size-12 md:bottom-6 md:start-6 md:size-14 place-items-center rounded-full bg-whatsapp text-on-dark shadow-whatsapp transition-transform hover:scale-105"
     >
-      <WhatsAppIcon className="size-8" />
+      <WhatsAppIcon className="size-7 md:size-8" />
     </a>
   );
 }

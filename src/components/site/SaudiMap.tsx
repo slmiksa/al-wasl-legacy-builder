@@ -10,7 +10,7 @@ export function SaudiMap() {
   const [active, setActive] = useState<string | null>(null);
 
   return (
-    <div className="soft-card w-full overflow-hidden p-4 md:p-8">
+    <div className="w-full overflow-hidden rounded-[14px] border border-line bg-paper p-4 md:p-8">
       <div className="relative w-full">
         <svg
           viewBox={saudiViewBox}
@@ -24,10 +24,10 @@ export function SaudiMap() {
               <path
                 key={i}
                 d={d}
-                fill={on ? "var(--gold)" : "var(--muted)"}
-                fillOpacity={on ? 0.55 : 1}
-                stroke="var(--background)"
-                strokeWidth={2}
+                fill={on ? "var(--gold-soft)" : "var(--card)"}
+                fillOpacity={on ? 0.7 : 1}
+                stroke="var(--line)"
+                strokeWidth={1.5}
               />
             );
           })}
@@ -46,15 +46,15 @@ export function SaudiMap() {
             aria-label={`موقع فرع ${o.city} على الخريطة`}
           >
             <span className="relative grid place-items-center">
-              <span className="absolute size-6 animate-ping rounded-full bg-gold/35" />
-              <span className="relative size-3.5 rounded-full border-2 border-white bg-gold-deep shadow" />
+              <span className="absolute size-7 rounded-full bg-gold/20" />
+              <span className="relative size-3.5 rounded-full border-2 border-on-dark bg-ink shadow" />
             </span>
             <span
-              className={`absolute start-1/2 top-5 w-max -translate-x-1/2 whitespace-nowrap rounded-md px-2.5 py-1 text-[11px] font-medium shadow-lg transition-all ${
-                active === o.city ? "bg-ink text-white opacity-100" : "bg-white/90 text-ink opacity-90"
+              className={`absolute left-1/2 top-5 w-max -translate-x-1/2 whitespace-nowrap rounded-full px-3 py-1 text-[12.5px] font-medium shadow-sm transition-colors ${
+                active === o.city ? "bg-ink text-on-dark" : "bg-card text-ink ring-1 ring-line"
               }`}
             >
-              {o.city} — {o.type}
+              {o.city}
             </span>
           </a>
         ))}

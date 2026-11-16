@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero, Section } from "@/components/site/ui";
+import { PolicyDocument } from "@/components/site/blocks";
 
 export const Route = createFileRoute("/privacy-policy")({
   head: () => ({
@@ -8,6 +9,7 @@ export const Route = createFileRoute("/privacy-policy")({
       { name: "description", content: "سياسة الخصوصية المعتمدة لدى شركة الوصل الوطنية لتحصيل ديون جهات التمويل." },
       { property: "og:title", content: "سياسة الخصوصية" },
       { property: "og:description", content: "اطلع على سياسة الخصوصية الخاصة بالشركة." },
+      { name: "twitter:card", content: "summary_large_image" },
       { property: "og:type", content: "article" },
       { property: "og:url", content: "/privacy-policy" },
     ],
@@ -15,11 +17,9 @@ export const Route = createFileRoute("/privacy-policy")({
   }),
   component: () => (
     <>
-      <PageHero eyebrow="الضوابط والسياسات" title="سياسة الخصوصية" />
+      <PageHero eyebrow="السياسات والضوابط" title="سياسة الخصوصية" />
       <Section>
-        <object data="/docs/privacy-policy.pdf" type="application/pdf" className="h-[80vh] w-full soft-card">
-          <a className="text-gold-deep" href="/docs/privacy-policy.pdf">تحميل الوثيقة (PDF)</a>
-        </object>
+        <PolicyDocument file="/docs/privacy-policy.pdf" title="سياسة الخصوصية" />
       </Section>
     </>
   ),

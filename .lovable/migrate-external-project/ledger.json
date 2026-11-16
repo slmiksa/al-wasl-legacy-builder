@@ -1,0 +1,56 @@
+{
+  "source": "alwasl-website-redesign.zip",
+  "capabilities": [
+    {
+      "capability": "code and presentation",
+      "source": "uploaded TanStack archive",
+      "outcome": "replace changed source files while preserving target runtime configuration",
+      "status": "verified",
+      "next_action": null
+    },
+    {
+      "capability": "schema, database records, auth identities and authorization",
+      "source": "no database or authentication call sites; static design only",
+      "outcome": "not applicable; no Cloud connection",
+      "status": "not_applicable",
+      "next_action": null
+    },
+    {
+      "capability": "images and policy documents",
+      "source": "bundled public files identical to existing files",
+      "outcome": "retain existing identical local assets",
+      "status": "verified",
+      "next_action": null
+    },
+    {
+      "capability": "forms and external providers",
+      "source": "mailto, telephone, WhatsApp, social links, Google Maps and Google Fonts",
+      "outcome": "preserve links and browser-only form behavior",
+      "status": "verified",
+      "next_action": null
+    },
+    {
+      "capability": "public endpoints, callbacks, webhooks, schedules and secrets",
+      "source": "absent from inspected source",
+      "outcome": "not applicable",
+      "status": "not_applicable",
+      "next_action": null
+    },
+    {
+      "capability": "cutover",
+      "source": "unpublished preview",
+      "outcome": "replace preview only; no production URL changes",
+      "status": "not_applicable",
+      "next_action": null
+    }
+  ],
+  "verification": {
+    "build": "build OK 2026-11-16T06:38:33Z",
+    "routes": "13 content pages HTTP 200, no broken images or runtime errors",
+    "mobile": "390px home, branches, events, contact and menu navigation passed",
+    "gallery": "event detail navigation and image viewer open/close passed",
+    "forms": "mailto preparation verified; no backend submission",
+    "maps": "all three original map links verified",
+    "pdf": "all three policy documents HTTP 200"
+  }
+}

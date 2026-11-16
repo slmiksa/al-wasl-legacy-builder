@@ -235,3 +235,9 @@ export const eventItems: EventItem[] = [
 ];
 
 export const getEvent = (slug: string) => eventItems.find((e) => e.slug === slug);
+
+/** Some events were published with the logo as their cover; use the first gallery photo instead when there is one. */
+export function coverOf(e: EventItem): string | null {
+  if (!e.cover.endsWith("/LOGO03.png")) return e.cover;
+  return e.gallery[0] ?? null;
+}

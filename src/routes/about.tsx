@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero, Section, SectionTitle } from "@/components/site/ui";
 import { Reveal } from "@/components/site/Reveal";
-import { strategy } from "@/data/site";
+import { StrategyPanel } from "@/components/site/blocks";
+import { officeImages, strategy } from "@/data/site";
 
 const blocks = [
   { t: "تاريخنا", x: "أسست الوصل الوطنية في عام 2012 وأثبتت أنها الرائدة دوما في قطاع تحصيل الديون نظراً لما تمتلكه من كفاءات عالية الخبرة من أجل الوصول إلى الهدف الأسمى و هو رضى عملائنا." },
@@ -18,6 +19,7 @@ export const Route = createFileRoute("/about")({
       { name: "description", content: "وكالة رائدة لتحصيل الديون مقرها المملكة العربية السعودية، تأسست عام 2012 وتعمل وفق معايير البنك المركزي السعودي." },
       { property: "og:title", content: "نبذة عن الوصل الوطنية" },
       { property: "og:description", content: "تاريخ شركة الوصل الوطنية لتحصيل ديون جهات التمويل ورؤيتها وأهدافها ورسالتها." },
+      { name: "twitter:card", content: "summary_large_image" },
       { property: "og:type", content: "article" },
       { property: "og:url", content: "/about" },
     ],
@@ -34,38 +36,46 @@ function About() {
         title="مرحبًا بكم في شركة الوصل الوطنية لتحصيل ديون جهات التمويل"
         text="وهي وكالة رائدة لتحصيل الديون مقرها المملكة العربية السعودية"
       />
+
       <Section>
-        <div className="grid gap-6 md:grid-cols-2">
-          {blocks.map((b, i) => (
-            <Reveal key={b.t} delay={(i % 2) * 80} className="soft-card p-8">
-              <h2 className="text-lg text-gold">{b.t}</h2>
-              <p className="mt-4 text-sm leading-8 text-muted-foreground">{b.x}</p>
-            </Reveal>
-          ))}
+        <div className="grid gap-12 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
+          <Reveal className="lg:sticky lg:top-28 lg:self-start">
+            <div className="grid grid-cols-2 gap-3">
+              <img
+                src={officeImages[0]}
+                alt="مدخل مقر الوصل الوطنية في جدة"
+                className="col-span-2 aspect-[16/10] w-full rounded-[14px] object-cover"
+              />
+              <img
+                src={officeImages[3]}
+                alt="صالة العمل في مقر الشركة"
+                loading="lazy"
+                className="aspect-[4/3] w-full rounded-[14px] object-cover"
+              />
+              <img
+                src={officeImages[2]}
+                alt="أحد موظفي الشركة في مكتبه"
+                loading="lazy"
+                className="aspect-[4/3] w-full rounded-[14px] object-cover"
+              />
+            </div>
+          </Reveal>
+
+          <div className="border-t border-line">
+            {blocks.map((b) => (
+              <Reveal key={b.t} as="article" className="grid gap-3 border-b border-line py-8 md:grid-cols-[9rem_1fr] md:gap-8">
+                <h2 className="text-[1.1rem] text-gold-deep">{b.t}</h2>
+                <p className="text-[15.5px] leading-9 text-ink-soft">{b.x}</p>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </Section>
+
       <Section muted>
-        <SectionTitle kicker="التوجه الاستراتيجي والثقافي" title={strategy.intro} />
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
-          <Reveal className="soft-card p-8">
-            <h2 className="text-lg text-gold">رؤيتنا</h2>
-            <p className="mt-4 text-sm leading-8 text-muted-foreground">{strategy.vision}</p>
-          </Reveal>
-          <Reveal delay={90} className="soft-card p-8">
-            <h2 className="text-lg text-gold">أهدافنا</h2>
-            <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
-              {strategy.goals.map((g) => (
-                <li key={g} className="flex items-start gap-3">
-                  <span className="mt-2 size-1.5 shrink-0 rounded-full bg-gold" />
-                  {g}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-          <Reveal delay={180} className="soft-card p-8">
-            <h2 className="text-lg text-gold">رسالتنا</h2>
-            <p className="mt-4 text-sm leading-8 text-muted-foreground">{strategy.mission}</p>
-          </Reveal>
+        <div className="grid gap-10 lg:grid-cols-[0.9fr_2fr] lg:gap-16">
+          <SectionTitle kicker="التوجه الاستراتيجي والثقافي" title={strategy.intro} className="self-start [&_h2]:text-[1.25rem] [&_h2]:font-semibold md:[&_h2]:text-[1.45rem]" />
+          <StrategyPanel headingLevel="h2" />
         </div>
       </Section>
     </>

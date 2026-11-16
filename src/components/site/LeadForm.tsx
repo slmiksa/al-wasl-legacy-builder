@@ -1,11 +1,48 @@
-import { useState, type FormEvent } from "react";
+import { Button } from "@/components/ui/button";
+import { useId, useState, type FormEvent, type ReactNode } from "react";
+import { CircleCheck, Paperclip } from "lucide-react";
 import { company } from "@/data/site";
+import { cn } from "@/lib/utils";
 
-export function LeadForm({ withCv = false, subject }: { withCv?: boolean; subject: string }) {
+const field =
+  "w-full rounded-[10px] border border-line bg-background px-4 py-3 text-[15px] text-ink outline-none transition-[border-color,box-shadow] placeholder:text-muted-foreground/70 focus:border-gold focus:shadow-field";
+
+function Field({
+  label,
+  optional,
+  children,
+  className,
+  htmlFor,
+}: {
+  label: string;
+  optional?: boolean;
+  children: ReactNode;
+  className?: string;
+  htmlFor: string;
+}) {
+  return (
+    <div className={cn("grid gap-2", className)}>
+      <label htmlFor={htmlFor} className="text-[14px] font-medium text-ink-soft">
+        {label}
+        {optional && <span className="ms-1.5 text-[12.5px] font-normal text-muted-foreground">(اختياري)</span>}
+      </label>
+      {children}
+    </div>
+  );
+}
+
+export function LeadForm({
+  withCv = false,
+  subject,
+  submitLabel = "إرسال الرسالة",
+}: {
+  withCv?: boolean;
+  subject: string;
+  submitLabel?: string;
+}) {
   const [sent, setSent] = useState(false);
-
-  const field =
-    "w-full rounded-2xl border border-gold/15 bg-background px-4 py-3 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-gold";
+  const [fileName, setFileName] = useState<string | null>(null);
+  const id = useId();
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -24,27 +61,79 @@ export function LeadForm({ withCv = false, subject }: { withCv?: boolean; subjec
   }
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-4">
-      <input name="name" required placeholder="الاسم" className={field} />
-      <input name="phone" required placeholder="رقم الجوال" className={field} inputMode="tel" />
-      <input name="email" required type="email" placeholder="الإيميل" className={field} />
-      <input name="title" placeholder="عنوان الرسالة" className={field} />
-      <textarea name="message" required rows={5} placeholder="الرسالة" className={field} />
+    <form onSubmit={onSubmit} className="soft-card grid gap-5 p-6 md:grid-cols-2 md:p-8">
+      <Field label="الاسم" htmlFor={`${id}-name`}>
+        <input id={`${id}-name`} name="name" required autoComplete="name" className={field} />
+      </Field>
+      <Field label="رقم الجوال" htmlFor={`${id}-phone`}>
+        <input
+          id={`${id}-phone`}
+          name="phone"
+          required
+          inputMode="tel"
+          autoComplete="tel"
+          dir="ltr"
+          placeholder="05XXXXXXXX"
+          className={cn(field, "figures text-right")}
+        />
+      </Field>
+      <Field label="البريد الإلكتروني" htmlFor={`${id}-email`} className="md:col-span-2">
+        <input
+          id={`${id}-email`}
+          name="email"
+          required
+          type="email"
+          autoComplete="email"
+          dir="ltr"
+          className={cn(field, "text-right")}
+        />
+      </Field>
+      <Field label="عنوان الرسالة" optional htmlFor={`${id}-title`} className="md:col-span-2">
+        <input id={`${id}-title`} name="title" className={field} />
+      </Field>
+      <Field label="الرسالة" htmlFor={`${id}-message`} className="md:col-span-2">
+        <textarea id={`${id}-message`} name="message" required rows={5} className={cn(field, "resize-y leading-8")} />
+      </Field>
       {withCv && (
-        <label className="grid gap-2 text-sm text-muted-foreground">
-          السيرة الذاتية
-          <input type="file" name="cv" accept=".pdf,.doc,.docx" className={field} />
-        </label>
+        <div className="md:col-span-2">
+          <p className="mb-2 text-[14px] font-medium text-ink-soft">السيرة الذاتية</p>
+          <label
+            htmlFor={`${id}-cv`}
+            className="flex cursor-pointer items-center gap-3 rounded-[10px] border border-dashed border-gold/40 bg-paper px-4 py-4 text-[14.5px] text-muted-foreground transition-colors hover:border-gold"
+          >
+            <Paperclip className="size-4 shrink-0 text-gold" />
+            <span className="truncate">{fileName ?? "اختر ملفًا بصيغة PDF أو Word"}</span>
+          </label>
+          <input
+            id={`${id}-cv`}
+            type="file"
+            name="cv"
+            accept=".pdf,.doc,.docx"
+            className="sr-only"
+            onChange={(e) => setFileName(e.target.files?.[0]?.name ?? null)}
+          />
+        </div>
       )}
-      <button
-        type="submit"
-        className="justify-self-start rounded-full bg-gold px-8 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-gold-deep"
-      >
-        إرسال
-      </button>
+      <div className="flex flex-col gap-4 md:col-span-2 md:flex-row md:items-center md:justify-between">
+        <Button variant="unstyled" size="unstyled"
+          type="submit"
+          className="rounded-full bg-gold px-8 py-3 text-[15px] font-medium text-primary-foreground transition-colors hover:bg-gold-deep"
+        >
+          {submitLabel}
+        </Button>
+        <p className="text-[13px] leading-6 text-muted-foreground">
+          تُفتح الرسالة في برنامج البريد لديك لإكمال الإرسال.
+        </p>
+      </div>
       {sent && (
-        <p className="text-sm text-gold-deep">
-          تم تجهيز رسالتك، أكمل الإرسال من برنامج البريد لديك أو راسلنا مباشرة على {company.email}
+        <p role="status" className="flex items-start gap-2.5 rounded-[10px] bg-accent px-4 py-3 text-[14px] leading-7 text-gold-deep md:col-span-2">
+          <CircleCheck className="mt-1 size-4 shrink-0" />
+          <span>
+            جهّزنا رسالتك في برنامج البريد. أكمل الإرسال من هناك، أو راسلنا مباشرة على{" "}
+            <a href={`mailto:${company.email}`} className="underline underline-offset-4" dir="ltr">
+              {company.email}
+            </a>
+          </span>
         </p>
       )}
     </form>

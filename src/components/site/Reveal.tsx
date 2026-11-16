@@ -18,6 +18,10 @@ export function Reveal({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setVisible(true);
+      return;
+    }
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
@@ -27,7 +31,7 @@ export function Reveal({
           }
         }
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
+      { rootMargin: "0px 0px -6% 0px", threshold: 0.05 },
     );
     io.observe(el);
     return () => io.disconnect();
@@ -37,7 +41,7 @@ export function Reveal({
     <Tag
       ref={ref as never}
       data-visible={visible}
-      style={{ transitionDelay: `${delay}ms` }}
+      style={delay ? { transitionDelay: `${Math.min(delay, 240)}ms` } : undefined}
       className={cn("reveal", className)}
     >
       {children}
