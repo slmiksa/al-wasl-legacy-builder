@@ -9,18 +9,18 @@ export function StrategyPanel({ headingLevel = "h3" }: { headingLevel?: "h2" | "
   return (
     <Reveal className="grid overflow-hidden rounded-[14px] border border-line bg-card md:grid-cols-2">
       <div className="border-b border-line p-7 md:p-9">
-        <H className="text-[15px] text-gold-deep">رؤيتنا</H>
+        <H className="text-base text-gold-deep">رؤيتنا</H>
         <p className="display mt-4 text-[1.15rem] font-medium leading-[1.9] text-ink">{strategy.vision}</p>
       </div>
       <div className="border-b border-line p-7 md:border-s md:p-9">
-        <H className="text-[15px] text-gold-deep">رسالتنا</H>
-        <p className="mt-4 text-[15.5px] leading-9 text-muted-foreground">{strategy.mission}</p>
+        <H className="text-base text-gold-deep">رسالتنا</H>
+        <p className="mt-4 text-[17px] font-medium leading-9 text-ink-soft">{strategy.mission}</p>
       </div>
       <div className="bg-paper p-7 md:col-span-2 md:p-9">
-        <H className="text-[15px] text-gold-deep">أهدافنا</H>
-        <ul className="mt-5 grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
+        <H className="text-base text-gold-deep">أهدافنا</H>
+        <ul className="mt-5 grid gap-x-8 gap-y-3 sm:grid-cols-2">
           {strategy.goals.map((g) => (
-            <li key={g} className="flex items-start gap-3 text-[15px] leading-8 text-ink-soft">
+            <li key={g} className="flex items-start gap-3 text-base font-medium leading-8 text-ink-soft">
               <Check className="mt-2 size-4 shrink-0 text-gold" />
               {g}
             </li>

@@ -76,7 +76,7 @@ export function SectionTitle({
         {kicker && (
           <p
             className={cn(
-              "mb-4 flex items-center gap-3 text-[13.5px] font-medium",
+              "mb-4 flex items-center gap-3 text-[15px] font-semibold",
               center && "justify-center",
               light ? "text-gold-soft" : "text-gold-deep",
             )}
@@ -96,9 +96,9 @@ export function SectionTitle({
         {text && (
           <p
             className={cn(
-              "mt-4 max-w-[62ch] text-[15px] leading-8 md:text-base md:leading-9",
+              "mt-4 max-w-[62ch] text-base font-medium leading-8 md:text-[17px] md:leading-9",
               center && "mx-auto",
-              light ? "text-on-dark/75" : "text-muted-foreground",
+              light ? "text-on-dark/90" : "text-muted-foreground",
             )}
           >
             {text}

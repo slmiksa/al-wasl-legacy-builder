@@ -102,7 +102,7 @@
   --secondary: oklch(0.968 0.005 85);
   --secondary-foreground: oklch(0.181 0 0);
   --muted: oklch(0.968 0.004 85);
-  --muted-foreground: oklch(0.4 0.01 85);
+  --muted-foreground: oklch(0.32 0.006 85);
   --accent: oklch(0.955 0.018 85);
   --accent-foreground: oklch(0.45 0.072 84);
   --destructive: oklch(0.577 0.245 27.325);
@@ -159,8 +159,9 @@
     color: var(--color-foreground);
     font-family: var(--font-sans);
     font-size: 1rem;
+    font-weight: 500;
     line-height: 1.9;
-    -webkit-font-smoothing: antialiased;
+    -webkit-font-smoothing: auto;
     text-rendering: optimizeLegibility;
   }
 

@@ -139,7 +139,7 @@ function Index() {
       <Section>
         <div className="grid gap-10 lg:grid-cols-[0.9fr_2fr] lg:gap-16">
           <Reveal>
-            <p className="mb-4 flex items-center gap-3 text-[13.5px] font-medium text-gold-deep">
+            <p className="mb-4 flex items-center gap-3 text-[15px] font-semibold text-gold-deep">
               <span aria-hidden className="kicker-bar" />
               التوجه الاستراتيجي والثقافي
             </p>
@@ -187,7 +187,7 @@ function Index() {
         <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
           <SectionTitle light kicker="أرقامنا" title="قصة نجاحنا في تحصيل الديون" />
           <Reveal className="lg:text-end">
-            <p className="text-[14px] text-on-dark/55">{headline.label}</p>
+            <p className="text-[14px] text-on-dark/90">{headline.label}</p>
             <p className="figures mt-2 flex items-baseline gap-3 text-gold-soft lg:justify-end">
               <span className="text-[4.2rem] font-semibold leading-none md:text-[6rem]">{headlineNum}</span>
               <span className="display text-xl font-medium md:text-2xl">{headlineUnit}</span>
@@ -207,9 +207,9 @@ function Index() {
               >
                 <p className="figures text-[2.2rem] font-semibold leading-none text-on-dark md:text-[2.75rem]">
                   {num}
-                  {unit && <span className="ms-1 text-base text-on-dark/60">{unit}</span>}
+                  {unit && <span className="ms-1 text-base text-on-dark/90">{unit}</span>}
                 </p>
-                <p className="mt-3 text-[14.5px] text-on-dark/60">{s.label}</p>
+                <p className="mt-3 text-[14.5px] text-on-dark/90">{s.label}</p>
               </div>
             );
           })}

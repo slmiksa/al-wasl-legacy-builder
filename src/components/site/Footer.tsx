@@ -3,7 +3,7 @@ import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone, MessageCircle } fro
 import { company, nav, policyNav } from "@/data/site";
 
 const socialClass =
-  "grid size-10 place-items-center rounded-full border border-on-dark/15 text-on-dark/75 transition-colors hover:border-gold-soft hover:text-gold-soft";
+  "grid size-10 place-items-center rounded-full border border-on-dark/15 text-on-dark/90 transition-colors hover:border-gold-soft hover:text-gold-soft";
 
 export function Footer() {
   return (
@@ -17,7 +17,7 @@ export function Footer() {
             <h2 className="text-[1.45rem] leading-[1.6] text-on-dark md:text-[1.85rem]">
               لديك محفظة ديون متأخرة أو استفسار عن ملفك؟
             </h2>
-            <p className="mt-3 text-[15px] leading-8 text-on-dark/65">
+            <p className="mt-3 text-[15px] leading-8 text-on-dark/90">
               تحدّث مع فريق خدمة العملاء عبر الهاتف أو الواتساب أو البريد الإلكتروني.
             </p>
           </div>
@@ -54,7 +54,7 @@ export function Footer() {
               loading="lazy"
             />
           </Link>
-          <p className="mt-5 max-w-xs text-[14.5px] leading-8 text-on-dark/70">
+          <p className="mt-5 max-w-xs text-[14.5px] leading-8 text-on-dark/90">
             {company.name}، شركة سعودية تأسست عام 2012، وتعمل تحت إشراف وتنظيم البنك المركزي السعودي.
           </p>
           <div className="mt-6 flex items-center gap-2.5">
@@ -77,7 +77,7 @@ export function Footer() {
 
         <nav aria-label="روابط الموقع">
           <h2 className="mb-5 text-[15px] text-gold-soft">روابط الموقع</h2>
-          <ul className="space-y-2.5 text-[14.5px] text-on-dark/70">
+          <ul className="space-y-2.5 text-[14.5px] text-on-dark/90">
             {nav.map((n) => (
               <li key={n.to}>
                 <Link to={n.to} className="transition-colors hover:text-on-dark">
@@ -90,7 +90,7 @@ export function Footer() {
 
         <nav aria-label="السياسات والضوابط">
           <h2 className="mb-5 text-[15px] text-gold-soft">السياسات والضوابط</h2>
-          <ul className="space-y-3.5 text-[14.5px] leading-7 text-on-dark/70">
+          <ul className="space-y-3.5 text-[14.5px] leading-7 text-on-dark/90">
             {policyNav.map((p) => (
               <li key={p.to}>
                 <Link to={p.to} className="transition-colors hover:text-on-dark">
@@ -103,7 +103,7 @@ export function Footer() {
 
         <div>
           <h2 className="mb-5 text-[15px] text-gold-soft">معلومات الإتصال بشركة الوصل الوطنية</h2>
-          <ul className="space-y-4 text-[14.5px] text-on-dark/70">
+          <ul className="space-y-4 text-[14.5px] text-on-dark/90">
             <li>
               <a href={company.mapUrl} target="_blank" rel="noreferrer" className="flex items-start gap-3 leading-7 transition-colors hover:text-on-dark">
                 <MapPin className="mt-1.5 size-4 shrink-0 text-gold-soft" />
@@ -124,14 +124,14 @@ export function Footer() {
               <span aria-hidden className="text-on-dark/25">|</span>
               <a href={`tel:${company.toll}`} className="transition-colors hover:text-on-dark">
                 <span dir="ltr">{company.toll}</span>
-                <span className="ms-1.5 text-[12.5px] text-on-dark/45">مجاني</span>
+                <span className="ms-1.5 text-[12.5px] text-on-dark/90">مجاني</span>
               </a>
             </li>
             <li>
               <a href={company.whatsapp} target="_blank" rel="noreferrer" className="figures flex items-center gap-3 transition-colors hover:text-on-dark">
                 <MessageCircle className="size-4 shrink-0 text-gold-soft" />
                 <span dir="ltr">{company.unified}</span>
-                <span className="text-[12.5px] text-on-dark/45">واتساب</span>
+                <span className="text-[12.5px] text-on-dark/90">واتساب</span>
               </a>
             </li>
           </ul>
@@ -139,7 +139,7 @@ export function Footer() {
       </div>
 
       <div className="border-t border-on-dark/10">
-        <div className="figures mx-auto flex max-w-7xl flex-col gap-2 px-5 py-6 text-[13px] text-on-dark/50 md:flex-row md:items-center md:justify-between">
+        <div className="figures mx-auto flex max-w-7xl flex-col gap-2 px-5 py-6 text-[13px] text-on-dark/90 md:flex-row md:items-center md:justify-between">
           <p>
             جميع الحقوق محفوظة © {new Date().getFullYear()} {company.name}
           </p>
