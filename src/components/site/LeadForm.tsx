@@ -5,7 +5,7 @@ import { company } from "@/data/site";
 import { cn } from "@/lib/utils";
 
 const field =
-  "w-full rounded-[10px] border border-line bg-background px-4 py-3 text-[15px] text-ink outline-none transition-[border-color,box-shadow] placeholder:text-muted-foreground/70 focus:border-gold focus:shadow-field";
+  "w-full rounded-lg border border-[#998c6b] bg-card px-4 py-3 text-base text-ink outline-none transition-[border-color,box-shadow] placeholder:text-muted-foreground focus:border-gold focus:shadow-field";
 
 function Field({
   label,
@@ -22,9 +22,11 @@ function Field({
 }) {
   return (
     <div className={cn("grid gap-2", className)}>
-      <label htmlFor={htmlFor} className="text-[14px] font-medium text-ink-soft">
+      <label htmlFor={htmlFor} className="text-[15px] font-semibold">
         {label}
-        {optional && <span className="ms-1.5 text-[12.5px] font-normal text-muted-foreground">(اختياري)</span>}
+        {optional && (
+          <span className="ms-1.5 text-[14px] font-normal text-muted-foreground">(اختياري)</span>
+        )}
       </label>
       {children}
     </div>
@@ -61,7 +63,7 @@ export function LeadForm({
   }
 
   return (
-    <form onSubmit={onSubmit} className="soft-card grid gap-5 p-6 md:grid-cols-2 md:p-8">
+    <form onSubmit={onSubmit} className="grid gap-6 md:grid-cols-2">
       <Field label="الاسم" htmlFor={`${id}-name`}>
         <input id={`${id}-name`} name="name" required autoComplete="name" className={field} />
       </Field>
@@ -92,14 +94,20 @@ export function LeadForm({
         <input id={`${id}-title`} name="title" className={field} />
       </Field>
       <Field label="الرسالة" htmlFor={`${id}-message`} className="md:col-span-2">
-        <textarea id={`${id}-message`} name="message" required rows={5} className={cn(field, "resize-y leading-8")} />
+        <textarea
+          id={`${id}-message`}
+          name="message"
+          required
+          rows={5}
+          className={cn(field, "resize-y leading-8")}
+        />
       </Field>
       {withCv && (
         <div className="md:col-span-2">
-          <p className="mb-2 text-[14px] font-medium text-ink-soft">السيرة الذاتية</p>
+          <p className="mb-2 text-[15px] font-semibold">السيرة الذاتية</p>
           <label
             htmlFor={`${id}-cv`}
-            className="flex cursor-pointer items-center gap-3 rounded-[10px] border border-dashed border-gold/40 bg-paper px-4 py-4 text-[14.5px] text-muted-foreground transition-colors hover:border-gold"
+            className="has-focus-visible:border-gold flex cursor-pointer items-center gap-3 rounded-lg border border-dashed border-[#998c6b] bg-card px-4 py-4 text-base text-muted-foreground transition-colors hover:border-gold"
           >
             <Paperclip className="size-4 shrink-0 text-gold" />
             <span className="truncate">{fileName ?? "اختر ملفًا بصيغة PDF أو Word"}</span>
@@ -115,18 +123,23 @@ export function LeadForm({
         </div>
       )}
       <div className="flex flex-col gap-4 md:col-span-2 md:flex-row md:items-center md:justify-between">
-        <Button variant="unstyled" size="unstyled"
+        <Button
+          variant="unstyled"
+          size="unstyled"
           type="submit"
-          className="rounded-full bg-gold px-8 py-3 text-[15px] font-medium text-primary-foreground transition-colors hover:bg-gold-deep"
+          className="btn btn-gold rounded-full text-base font-semibold"
         >
           {submitLabel}
         </Button>
-        <p className="text-[13px] leading-6 text-muted-foreground">
+        <p className="text-[14.5px] text-muted-foreground">
           تُفتح الرسالة في برنامج البريد لديك لإكمال الإرسال.
         </p>
       </div>
       {sent && (
-        <p role="status" className="flex items-start gap-2.5 rounded-[10px] bg-accent px-4 py-3 text-[14px] leading-7 text-gold-deep md:col-span-2">
+        <p
+          role="status"
+          className="flex items-start gap-2.5 rounded-lg bg-accent px-4 py-3 text-[15px] text-gold-deep md:col-span-2"
+        >
           <CircleCheck className="mt-1 size-4 shrink-0" />
           <span>
             جهّزنا رسالتك في برنامج البريد. أكمل الإرسال من هناك، أو راسلنا مباشرة على{" "}

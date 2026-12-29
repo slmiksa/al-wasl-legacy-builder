@@ -241,3 +241,9 @@ export function coverOf(e: EventItem): string | null {
   if (!e.cover.endsWith("/LOGO03.png")) return e.cover;
   return e.gallery[0] ?? null;
 }
+
+/** Photo for the event's 4:3 card. The Ramadan poster gives way to a photo of the evening itself. */
+export function cardPhotoOf(e: EventItem): string | null {
+  const photo = coverOf(e);
+  return photo === "/media/events/38a7fb6b_13-819x1024.jpg" ? (e.gallery[0] ?? photo) : photo;
+}

@@ -1,21 +1,21 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Award, Headset, Lightbulb, Scale, ShieldCheck, Waypoints } from "lucide-react";
-import { Section, SectionTitle, Avatar, Portrait } from "@/components/site/ui";
-import { Reveal } from "@/components/site/Reveal";
-import { StrategyPanel } from "@/components/site/blocks";
+import { Portrait, Scene, Section, SectionTitle } from "@/components/site/ui";
+import { ClientMarquee, EventCard, StrategyStory } from "@/components/site/blocks";
+import { Crescent, GoldMark, type Part } from "@/components/site/Mark";
+import { Carousel, Count, InkedText, RisingWords } from "@/components/site/motion";
+import { Cut } from "@/components/site/Img";
+import { coverOf, eventItems } from "@/data/events";
 import {
   achievements,
   achievementsIntro,
   board,
   branchTeam,
-  clients,
   heroIntro,
   management,
+  officeImages,
   pillars,
   stats,
-  strategy,
   teamAchievements,
-  officeImages,
 } from "@/data/site";
 
 export const Route = createFileRoute("/")({
@@ -30,7 +30,8 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "شركة الوصل الوطنية لتحصيل ديون جهات التمويل" },
       {
         property: "og:description",
-        content: "حلول تحصيل ديون موثوقة للأفراد والشركات والمؤسسات التمويلية في المملكة العربية السعودية.",
+        content:
+          "حلول تحصيل ديون موثوقة للأفراد والشركات والمؤسسات التمويلية في المملكة العربية السعودية.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/" },
@@ -41,12 +42,10 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const pillarIcons = [Scale, Lightbulb, Headset, Waypoints];
-
 /** "1.2 مليار ريال" → ["1.2", "مليار ريال"] so the figure and its unit can be set at different sizes */
 function splitFigure(value: string) {
   const m = value.match(/^([\d.,]+)\s*(.*)$/);
-  return m ? [m[1], m[2]] : [value, ""];
+  return m ? [m[1] ?? "", m[2] ?? ""] : [value, ""];
 }
 
 function yearOf(text: string) {
@@ -56,305 +55,273 @@ function yearOf(text: string) {
 function Index() {
   const withImage = achievements.filter((a) => a.img);
   const recognitions = achievements.filter((a) => !a.img);
-  // the total collected is the figure that matters most, so it leads; the rest follow in their order
-  const headline = stats.find((s) => s.label.includes("التحصيل")) ?? stats[stats.length - 1];
-  if (!headline) return null;
-  const restStats = stats.filter((s) => s !== headline);
-  const [headlineNum, headlineUnit] = splitFigure(headline.value);
+  const total = stats.find((s) => s.label.includes("التحصيل"));
+  const [totalNum = "", totalUnit] = splitFigure(total?.value ?? "");
+  // staff counts are drawn one dot per person; the founding year and branches stay as figures
+  const team = stats.filter((s) => /موظف|محامي/.test(s.label));
+  const facts = stats.filter((s) => s !== total && !team.includes(s));
+  const latest = eventItems.filter(coverOf).slice(0, 8);
+  const people = [
+    ...management.map((m) => ({ ...m, group: "فريق الإدارة" })),
+    ...branchTeam.map((m) => ({ ...m, group: "إدارة الفروع" })),
+  ];
 
   return (
     <>
-      {/* ───────── hero ───────── */}
-      <section className="hero-canvas relative overflow-hidden border-b border-line">
-        <div aria-hidden className="lattice pointer-events-none absolute inset-0" />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 pb-16 pt-10 md:pb-24 md:pt-16 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
-          <div className="rise">
-            <p className="mb-6 inline-flex items-center gap-2 text-[14px] font-medium text-gold-deep">
-              <ShieldCheck className="size-4" />
-              تحت إشراف وتنظيم البنك المركزي السعودي
-            </p>
-            <h1 className="text-[2.2rem] leading-[1.45] text-ink sm:text-[2.7rem] lg:text-[3.35rem] lg:leading-[1.4]">
-              الشركة الرائدة في المملكة لتحصيل الديون
+      <section className="relative overflow-hidden bg-paper">
+        <div className="shell grid items-center lg:min-h-[max(38rem,calc(100svh-7.75rem))] lg:grid-cols-[1.1fr_1fr]">
+          <div className="relative z-10 pb-20 lg:py-16">
+            <h1 className="text-[clamp(2.7rem,6vw,5.9rem)] leading-[1.28]">
+              <RisingWords text="الشركة الرائدة في المملكة لتحصيل الديون" />
             </h1>
-            <p className="mt-6 max-w-[58ch] text-[15.5px] leading-9 text-muted-foreground md:text-[17px]">
-              {heroIntro}
-            </p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Link
-                to="/services"
-                className="rounded-full bg-gold px-7 py-3.5 text-[15px] font-medium text-primary-foreground transition-colors hover:bg-gold-deep"
-              >
-                تعرف على خدماتنا
-              </Link>
-              <Link
-                to="/contact"
-                className="rounded-full border border-ink/15 bg-card px-7 py-3.5 text-[15px] font-medium text-ink transition-colors hover:border-gold hover:text-gold-deep"
-              >
-                تواصل معنا
-              </Link>
+            <div className="after-title">
+              <p className="mt-6 max-w-[42ch] text-[18px] text-ink-soft md:text-[22px]">
+                تأسست عام 2012، بفروع في جدة والرياض والدمام، وتعمل تحت إشراف وتنظيم البنك المركزي
+                السعودي.
+              </p>
+              <div className="mt-10 flex flex-wrap gap-3">
+                <Link to="/contact" className="btn btn-gold">
+                  تواصل معنا
+                </Link>
+                <Link to="/services" className="btn btn-line">
+                  تعرف على خدماتنا
+                </Link>
+              </div>
             </div>
-
-            <dl className="figures mt-12 grid max-w-lg grid-cols-3 border-t border-line pt-6">
-              <div>
-                <dt className="text-[12.5px] text-muted-foreground">التأسيس</dt>
-                <dd className="mt-1 text-xl font-semibold text-ink">2012</dd>
-              </div>
-              <div className="border-s border-line ps-5">
-                <dt className="text-[12.5px] text-muted-foreground">رأس المال</dt>
-                <dd className="mt-1 text-xl font-semibold text-ink">
-                  10 <span className="text-[13px] font-medium text-muted-foreground">ملايين ريال</span>
-                </dd>
-              </div>
-              <div className="border-s border-line ps-5">
-                <dt className="text-[12.5px] text-muted-foreground">الفروع</dt>
-                <dd className="mt-1 text-[15px] font-semibold leading-8 text-ink">جدة، الرياض، الدمام</dd>
-              </div>
-            </dl>
           </div>
-
-          <div className="relative pb-10 ps-0 sm:ps-10 lg:pb-14">
-            <figure className="frame-in relative overflow-hidden rounded-[18px]">
-              <img
-                src={officeImages[0]}
-                alt="مدخل مقر شركة الوصل الوطنية"
-                className="aspect-[4/3.4] w-full object-cover"
-                width={1148}
-                height={859}
-                fetchPriority="high"
-              />
-            </figure>
-            <figure className="rise absolute bottom-0 start-0 w-[46%] overflow-hidden rounded-[14px] border-[5px] border-background shadow-photo [animation-delay:700ms] sm:w-[40%]">
-              <img
-                src={officeImages[1]}
-                alt="أحد محصلي الديون في الوصل الوطنية أثناء العمل"
-                className="aspect-[4/3] w-full object-cover"
-                loading="lazy"
-              />
-            </figure>
-          </div>
+          <GoldMark className="mx-auto w-[min(88vw,26rem)] max-lg:order-first lg:-me-16 lg:w-[calc(100%+7rem)] lg:max-w-none" />
         </div>
       </section>
 
-      {/* ───────── strategy ───────── */}
-      <Section>
-        <div className="grid gap-10 lg:grid-cols-[0.9fr_2fr] lg:gap-16">
-          <Reveal>
-            <p className="mb-4 flex items-center gap-3 text-[15px] font-semibold text-gold-deep">
-              <span aria-hidden className="kicker-bar" />
-              التوجه الاستراتيجي والثقافي
-            </p>
-            <h2 className="text-[1.25rem] font-semibold leading-[1.8] text-ink md:text-[1.45rem]">{strategy.intro}</h2>
-          </Reveal>
-
-          <StrategyPanel />
+      <section className="py-20 md:py-28">
+        <div className="shell mb-12 flex flex-wrap items-end justify-between gap-6">
+          <h2 className="max-w-[24ch] text-[clamp(1.6rem,2.6vw,2.4rem)]">
+            نفخر بثقة أبرز الجهات التمويلية والمصرفية
+          </h2>
+          <Link to="/clients" className="btn btn-line">
+            صفحة العملاء
+          </Link>
         </div>
-      </Section>
+        <ClientMarquee />
+      </section>
 
-      {/* ───────── pillars ───────── */}
-      <Section muted>
-        <SectionTitle
-          kicker="حلول فعالة لتحصيل الديون لأعمالك"
-          title="شريكك الموثوق به لتحصيل الديون"
-          text="نهجنا الفريد لتحصيل الديون يعطي الأولوية لمصالحك وامتثالك للمعايير القانونية"
-          action={
-            <Link
-              to="/services"
-              className="inline-flex rounded-full border border-gold/40 px-6 py-2.5 text-[14.5px] font-medium text-gold-deep transition-colors hover:bg-gold hover:text-primary-foreground"
-            >
+      <section className="shell pb-20 md:pb-36">
+        <div className="frame widen aspect-[4/3] md:aspect-[16/9]">
+          <Cut src={officeImages[0] ?? ""} alt="مدخل مقر شركة الوصل الوطنية" />
+        </div>
+        <InkedText
+          text={heroIntro}
+          className="mt-16 max-w-[30em] text-[clamp(1.3rem,2.5vw,2.15rem)] leading-[1.95] font-medium md:mt-28"
+        />
+        <dl className="mt-14 grid gap-8 border-t border-line pt-8 sm:grid-cols-3 md:mt-20">
+          {[
+            ["التأسيس", "2012"],
+            ["رأس المال", "10 ملايين ريال"],
+            ["الفروع", "جدة، الرياض، الدمام"],
+          ].map(([label, value]) => (
+            <div key={label}>
+              <dt className="text-muted-foreground">{label}</dt>
+              <dd className="display mt-1 text-[clamp(1.4rem,2.2vw,2rem)] font-semibold">
+                {value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <div className="mt-10">
+          <Link to="/about" className="btn btn-gold">
+            نبذة عن الوصل
+          </Link>
+        </div>
+      </section>
+
+      <StrategyStory />
+
+      <Section>
+        <div className="grid items-end gap-8 lg:grid-cols-[1.4fr_1fr]">
+          <SectionTitle
+            title="شريكك الموثوق به لتحصيل الديون"
+            text="حلول فعالة لتحصيل الديون لأعمالك"
+          />
+          <div>
+            <p className="text-[18px] text-ink-soft">
+              نهجنا الفريد لتحصيل الديون يعطي الأولوية لمصالحك وامتثالك للمعايير القانونية
+            </p>
+            <Link to="/services" className="btn btn-line mt-6">
               جميع الخدمات
             </Link>
-          }
-        />
-        <Reveal className="mt-12 grid gap-px overflow-hidden rounded-[14px] border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-          {pillars.map((p, i) => {
-            const Icon = pillarIcons[i % pillarIcons.length] ?? Scale;
-            return (
-              <div
-                key={p.title}
-                className="bg-card p-7 md:p-8"
-              >
-                <Icon className="size-7 text-gold" strokeWidth={1.5} />
-                <h3 className="mt-6 text-[1.05rem] text-ink">{p.title}</h3>
-                <p className="mt-3 text-[15px] leading-8 text-muted-foreground">{p.text}</p>
+          </div>
+        </div>
+        <ul className="mt-14 grid gap-5 sm:grid-cols-2 md:gap-6 xl:grid-cols-4">
+          {pillars.map((p, i) => (
+            <li key={p.title} className="lift">
+              <div className="group relative isolate flex h-full min-h-[24rem] flex-col justify-end overflow-hidden rounded-[1.25rem] bg-paper p-8 transition-colors duration-500 hover:text-on-dark">
+                <div
+                  aria-hidden
+                  className="absolute inset-0 -z-10 bg-gold-fill transition-[clip-path] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] [clip-path:circle(0%_at_12%_12%)] group-hover:[clip-path:circle(160%_at_12%_12%)]"
+                />
+                <Crescent
+                  part={(i % 3) as Part}
+                  className="absolute -end-10 -top-10 size-48 text-gold transition-[rotate,color] duration-1000 ease-out group-hover:rotate-90 group-hover:text-gold-soft"
+                />
+                <h3 className="text-[1.6rem]">{p.title}</h3>
+                <p className="mt-2 min-h-[8.5rem] text-[16px]">{p.text}</p>
               </div>
-            );
-          })}
-        </Reveal>
+            </li>
+          ))}
+        </ul>
       </Section>
 
-      {/* ───────── numbers ───────── */}
-      <Section dark>
-        <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
-          <SectionTitle light kicker="أرقامنا" title="قصة نجاحنا في تحصيل الديون" />
-          <Reveal className="lg:text-end">
-            <p className="text-[14px] text-on-dark/90">{headline.label}</p>
-            <p className="figures mt-2 flex items-baseline gap-3 text-gold-soft lg:justify-end">
-              <span className="text-[4.2rem] font-semibold leading-none md:text-[6rem]">{headlineNum}</span>
-              <span className="display text-xl font-medium md:text-2xl">{headlineUnit}</span>
-            </p>
-          </Reveal>
-        </div>
-        <Reveal as="div" className="mt-14 grid grid-cols-2 border-t border-on-dark/15 sm:grid-cols-3 lg:grid-cols-5">
-          {restStats.map((s, i) => {
-            const [num, unit] = splitFigure(s.value);
-            return (
-              <div
-                key={s.label}
-                className={
-                  "border-b border-on-dark/10 py-7 pe-4 lg:border-b-0 lg:pe-6 lg:pt-9" +
-                  (i > 0 ? " lg:border-s lg:border-on-dark/10 lg:ps-6" : "")
-                }
-              >
-                <p className="figures text-[2.2rem] font-semibold leading-none text-on-dark md:text-[2.75rem]">
-                  {num}
-                  {unit && <span className="ms-1 text-base text-on-dark/90">{unit}</span>}
+      <Section gold>
+        <h2 className="text-[clamp(2rem,3.7vw,3.4rem)]">أرقامنا: قصة نجاحنا في تحصيل الديون</h2>
+        <div className="mt-14 grid gap-16 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
+          <div className="flex flex-col justify-between gap-14">
+            <div>
+              <p className="text-[20px]">{total?.label}</p>
+              <p className="display flex flex-wrap items-baseline gap-x-5 font-semibold">
+                <span className="text-[clamp(8rem,19vw,17rem)] leading-[1.05]">
+                  <Count value={totalNum} />
+                </span>
+                <span className="text-[clamp(1.6rem,3vw,2.75rem)]">{totalUnit}</span>
+              </p>
+            </div>
+            <dl className="flex gap-16">
+              {facts.map((f) => (
+                <div key={f.label} className="flex flex-col-reverse">
+                  <dt className="text-[18px]">{f.label}</dt>
+                  <dd className="display text-[3.5rem] leading-tight font-semibold">{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <div className="grid content-center gap-10">
+            {team.map((s) => (
+              <div key={s.label}>
+                <p className="flex items-baseline gap-4">
+                  <span className="display text-[3.5rem] leading-tight font-semibold">
+                    <Count value={s.value} />
+                  </span>
+                  <span className="text-[18px]">{s.label}</span>
                 </p>
-                <p className="mt-3 text-[14.5px] text-on-dark/90">{s.label}</p>
+                <div aria-hidden className="uncover mt-3 flex flex-wrap gap-1.5">
+                  {Array.from({ length: Number(s.value) || 0 }, (_, n) => (
+                    <span key={n} className="size-2.5 rounded-full bg-on-dark" />
+                  ))}
+                </div>
               </div>
-            );
-          })}
-        </Reveal>
+            ))}
+            <p>كل نقطة تمثل شخصًا في فريقنا.</p>
+          </div>
+        </div>
       </Section>
 
-      {/* ───────── achievements ───────── */}
       <Section>
         <SectionTitle
-          kicker="إنجازات شركة الوصل الوطنية"
-          title="تقدير مستمر من شركائنا وعملائنا"
-          text={achievementsIntro}
-        />
-
-        <div className="mt-12 grid gap-6 md:grid-cols-[1.25fr_1fr]">
-          {withImage.map((a, i) => (
-            <Reveal
-              key={a.text}
-              delay={i * 60}
-              as="article"
-              className={i === 0 ? "soft-card overflow-hidden md:row-span-2" : "soft-card overflow-hidden"}
-            >
-              <img
-                src={a.img ?? undefined}
-                alt={a.title}
-                loading="lazy"
-                className={i === 0 ? "aspect-[4/3] w-full object-cover md:aspect-auto md:h-[520px]" : "aspect-[2/1] w-full object-cover object-top"}
-              />
-              <div className="p-6">
-                <p className="figures text-[13px] font-medium text-gold-deep">{yearOf(a.text)}</p>
-                <h3 className="mt-1 text-[1.05rem] text-ink">{a.title}</h3>
-                <p className="mt-2 text-[14.5px] leading-8 text-muted-foreground">{a.text}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-
-        <div className="mt-16 grid gap-12 lg:grid-cols-2 lg:gap-16">
-          <Reveal>
-            <h3 className="flex items-center gap-3 text-[1.15rem] text-ink">
-              <Award className="size-5 text-gold" strokeWidth={1.6} />
-              أوسمة وشهادات التقدير
-            </h3>
-            <ul className="mt-6 border-t border-line">
-              {recognitions.map((r) => (
-                <li key={r.text} className="grid grid-cols-[5.5rem_1fr] gap-4 border-b border-line py-5">
-                  <span className="figures pt-0.5 text-[14px] font-semibold text-gold-deep">{yearOf(r.text)}</span>
-                  <div>
-                    <p className="text-[15px] font-semibold text-ink">{r.title}</p>
-                    <p className="mt-1 text-[14.5px] leading-7 text-muted-foreground">{r.text}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-
-          <Reveal>
-            <h3 className="flex items-center gap-3 text-[1.15rem] text-ink">
-              <Award className="size-5 text-gold" strokeWidth={1.6} />
-              انجازات فريق شركة الوصل الوطنية
-            </h3>
-            <ul className="mt-6 border-t border-line">
-              {teamAchievements.map((t) => (
-                <li key={t} className="grid grid-cols-[5.5rem_1fr] gap-4 border-b border-line py-5">
-                  <span className="figures pt-0.5 text-[14px] font-semibold text-gold-deep">{yearOf(t)}</span>
-                  <p className="text-[15px] leading-8 text-ink-soft">{t}</p>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        </div>
-      </Section>
-
-      {/* ───────── board ───────── */}
-      <Section muted>
-        <SectionTitle kicker="اعضاء مجلس الإدارة" title="قيادة تقود التميز" />
-        <div className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8 lg:gap-12">
-          {board.map((b, i) => (
-            <Reveal key={b.name} delay={i * 60} as="article" className="flex flex-col border-t border-line pt-8">
-              <Portrait src={b.img} name={b.name} className="w-[200px] md:w-[220px]" />
-              <div className="mt-5">
-                <h3 className="text-[1.1rem] text-ink">{b.name}</h3>
-                <p className="text-[14px] font-medium text-gold-deep">{b.role}</p>
-              </div>
-              <blockquote className="relative mt-5 border-s-2 border-gold/50 ps-5 text-[15px] leading-8 text-muted-foreground">
-                {b.quote}
-              </blockquote>
-            </Reveal>
-          ))}
-        </div>
-      </Section>
-
-      {/* ───────── management ───────── */}
-      <Section>
-        <SectionTitle kicker="فريق الإدارة" title="خبرات متخصصة في كل إدارة" />
-        <Reveal as="div" className="mt-12 grid gap-x-8 border-t border-line sm:grid-cols-2 lg:grid-cols-3">
-          {management.map((m) => (
-            <div key={m.name + m.role} className="flex items-center gap-4 border-b border-line py-5">
-              <Avatar src={m.img} name={m.name} className="size-16 shrink-0" />
-              <div>
-                <h3 className="text-[15.5px] text-ink">{m.name}</h3>
-                <p className="mt-0.5 text-[14px] leading-7 text-gold-deep">{m.role}</p>
-              </div>
-            </div>
-          ))}
-        </Reveal>
-
-        <h3 className="mt-14 text-[1.15rem] text-ink">إدارة الفروع</h3>
-        <Reveal as="div" className="mt-4 grid gap-x-8 border-t border-line sm:grid-cols-2 lg:grid-cols-3">
-          {branchTeam.map((m) => (
-            <div key={m.name} className="flex items-center gap-4 border-b border-line py-5">
-              <Avatar src={m.img} name={m.name} className="size-16 shrink-0" />
-              <div>
-                <h3 className="text-[15.5px] text-ink">{m.name}</h3>
-                <p className="mt-0.5 text-[14px] leading-7 text-gold-deep">{m.role}</p>
-              </div>
-            </div>
-          ))}
-        </Reveal>
-      </Section>
-
-      {/* ───────── clients ───────── */}
-      <Section muted>
-        <SectionTitle
-          kicker="عملاؤنا"
-          title="نفخر بثقة أبرز الجهات التمويلية والمصرفية"
-          action={
-            <Link
-              to="/clients"
-              className="inline-flex rounded-full border border-gold/40 px-6 py-2.5 text-[14.5px] font-medium text-gold-deep transition-colors hover:bg-gold hover:text-primary-foreground"
-            >
-              صفحة العملاء
-            </Link>
+          title="إنجازات شركة الوصل الوطنية"
+          text={
+            <>
+              <p className="font-semibold">تقدير مستمر من شركائنا وعملائنا</p>
+              <p className="mt-2">{achievementsIntro}</p>
+            </>
           }
         />
-        <Reveal as="div" className="mt-12 overflow-hidden rounded-[14px] border border-line bg-card">
-          <ul className="-mb-px -me-px grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
-            {clients.map((c) => (
-              <li key={c.name} className="grid h-28 place-items-center border-b border-e border-line p-5">
-                <img src={c.img} alt={c.name} loading="lazy" className="h-10 w-auto max-w-[72%] object-contain" />
-              </li>
-            ))}
-          </ul>
-        </Reveal>
+        <ul className="mt-14 grid gap-x-6 gap-y-12 md:grid-cols-3">
+          {withImage.map((a) => (
+            <li key={a.text} className="lift group">
+              <Scene src={a.img ?? ""} alt={a.title} className="border border-line" />
+              <h3 className="mt-5 text-[1.4rem]">{a.title}</h3>
+              <p className="mt-1 text-muted-foreground">{a.text}</p>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-24 grid gap-20 lg:grid-cols-2 lg:gap-16">
+          <Awards
+            title="أوسمة وشهادات التقدير"
+            items={recognitions.map((r) => ({ title: r.title, text: r.text }))}
+          />
+          <Awards
+            title="انجازات فريق شركة الوصل الوطنية"
+            items={teamAchievements.map((text) => ({ text }))}
+          />
+        </div>
       </Section>
+
+      <Section muted>
+        <SectionTitle title="اعضاء مجلس الإدارة" text="قيادة تقود التميز" />
+        <ul className="mt-14 grid gap-x-6 gap-y-16 md:grid-cols-3">
+          {board.map((b) => (
+            <li key={b.name} className="lift group">
+              <Portrait src={b.img} name={b.name} />
+              <h3 className="mt-6 text-[1.6rem]">{b.name}</h3>
+              <p className="font-semibold text-gold-deep">{b.role}</p>
+              <blockquote className="mt-3 text-[17px] text-muted-foreground">{b.quote}</blockquote>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <div className="overflow-hidden py-20 md:py-36">
+        <Carousel
+          label="فريق الإدارة"
+          heading={<SectionTitle title="فريق الإدارة" text="خبرات متخصصة في كل إدارة" />}
+        >
+          {people.map((m) => (
+            <li key={m.name} className="group w-[62vw] max-w-[18.5rem] shrink-0 select-none">
+              <Portrait src={m.img} name={m.name} />
+              <h3 className="mt-5 text-[1.25rem]">{m.name}</h3>
+              <p className="font-semibold text-gold-deep">{m.role}</p>
+              <p className="text-[15px] text-muted-foreground">{m.group}</p>
+            </li>
+          ))}
+        </Carousel>
+      </div>
+
+      <div className="overflow-hidden pb-20 md:pb-36">
+        <Carousel
+          label="الأنشطة والفعاليات"
+          heading={
+            <SectionTitle
+              title="الأنشطة والفعاليات"
+              action={
+                <Link to="/events" className="btn btn-line">
+                  جميع الفعاليات
+                </Link>
+              }
+            />
+          }
+        >
+          {latest.map((e, i) => (
+            <li key={e.slug} className="w-[80vw] max-w-[26rem] shrink-0 select-none">
+              <EventCard event={e} index={i} />
+            </li>
+          ))}
+        </Carousel>
+      </div>
     </>
+  );
+}
+
+function Awards({ title, items }: { title: string; items: { title?: string; text: string }[] }) {
+  return (
+    <div>
+      <h3 className="text-[1.8rem]">{title}</h3>
+      <ul className="mt-6 border-t border-line">
+        {items.map((a) => (
+          <li
+            key={a.text}
+            className="grid grid-cols-[5rem_1fr] gap-5 border-b border-line py-6 transition-[padding] duration-500 hover:ps-4"
+          >
+            <span className="display text-[1.35rem] leading-snug font-semibold text-gold-deep">
+              {yearOf(a.text)}
+            </span>
+            <div>
+              {a.title && <p className="font-semibold">{a.title}</p>}
+              <p className={a.title ? "text-muted-foreground" : undefined}>{a.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

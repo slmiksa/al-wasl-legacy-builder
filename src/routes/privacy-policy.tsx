@@ -6,7 +6,10 @@ export const Route = createFileRoute("/privacy-policy")({
   head: () => ({
     meta: [
       { title: "سياسة الخصوصية — الوصل الوطنية" },
-      { name: "description", content: "سياسة الخصوصية المعتمدة لدى شركة الوصل الوطنية لتحصيل ديون جهات التمويل." },
+      {
+        name: "description",
+        content: "سياسة الخصوصية المعتمدة لدى شركة الوصل الوطنية لتحصيل ديون جهات التمويل.",
+      },
       { property: "og:title", content: "سياسة الخصوصية" },
       { property: "og:description", content: "اطلع على سياسة الخصوصية الخاصة بالشركة." },
       { name: "twitter:card", content: "summary_large_image" },

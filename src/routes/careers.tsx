@@ -1,17 +1,22 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero, Section, SectionTitle } from "@/components/site/ui";
-import { Reveal } from "@/components/site/Reveal";
 import { LeadForm } from "@/components/site/LeadForm";
-import { Check, MapPin } from "lucide-react";
 import { jobs, whyJoin } from "@/data/site";
 
 export const Route = createFileRoute("/careers")({
   head: () => ({
     meta: [
       { title: "الوظائف — انضم إلى فريق الوصل الوطنية" },
-      { name: "description", content: "فرص وظيفية في شركة الوصل الوطنية لتحصيل ديون جهات التمويل: محصل ديون، محاسب عام، دعم تقني." },
+      {
+        name: "description",
+        content:
+          "فرص وظيفية في شركة الوصل الوطنية لتحصيل ديون جهات التمويل: محصل ديون، محاسب عام، دعم تقني.",
+      },
       { property: "og:title", content: "الوظائف في الوصل الوطنية" },
-      { property: "og:description", content: "قدم سيرتك الذاتية وانضم إلى فريقنا في جدة والرياض والدمام." },
+      {
+        property: "og:description",
+        content: "قدم سيرتك الذاتية وانضم إلى فريقنا في جدة والرياض والدمام.",
+      },
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:type", content: "article" },
       { property: "og:url", content: "/careers" },
@@ -22,61 +27,47 @@ export const Route = createFileRoute("/careers")({
 });
 
 function Careers() {
-  const list = jobs as Array<{ title?: string; text?: string; city?: string }>;
-  const reasons = whyJoin as Array<string | { title?: string; text?: string }>;
-
   return (
     <>
-      <PageHero eyebrow="الوظائف" title="انضم إلى فريقنا" text="نبحث دائمًا عن الكفاءات السعودية الطموحة" />
+      <PageHero
+        eyebrow="الوظائف"
+        title="انضم إلى فريقنا"
+        text="نبحث دائمًا عن الكفاءات السعودية الطموحة"
+      />
       <Section>
-        <SectionTitle kicker="فرص العمل" title="الوظائف المتاحة حاليًا" />
-        <div className="mt-10 border-t border-line">
-          {list.map((j, i) => (
-            <Reveal
-              key={i}
-              as="article"
-              className="grid gap-4 border-b border-line py-8 md:grid-cols-[14rem_1fr_auto] md:items-start md:gap-10"
+        <SectionTitle title="الوظائف المتاحة حاليًا" />
+        <div className="mt-12 grid gap-5 lg:grid-cols-3 lg:gap-6">
+          {jobs.map((j) => (
+            <article
+              key={j.title}
+              className="lift flex flex-col items-start rounded-[1.25rem] bg-paper p-8"
             >
-              <div>
-                <h2 className="text-[1.2rem] text-ink">{j.title}</h2>
-                {j.city && (
-                  <p className="mt-2 flex items-center gap-1.5 text-[13.5px] text-muted-foreground">
-                    <MapPin className="size-3.5 text-gold" />
-                    {j.city}
-                  </p>
-                )}
-              </div>
-              {j.text && <p className="max-w-[68ch] text-[15px] leading-9 text-muted-foreground">{j.text}</p>}
-              <a
-                href="#apply"
-                className="justify-self-start whitespace-nowrap rounded-full border border-gold/40 px-5 py-2 text-[14px] font-medium text-gold-deep transition-colors hover:bg-gold hover:text-primary-foreground"
-              >
+              <h3 className="text-[1.6rem]">{j.title}</h3>
+              <p className="font-semibold text-gold-deep">{j.city}</p>
+              <p className="mt-3 mb-6 text-muted-foreground">{j.text}</p>
+              <a href="#apply" className="btn btn-line mt-auto">
                 قدّم على الوظيفة
               </a>
-            </Reveal>
+            </article>
           ))}
         </div>
-
-        {reasons.length > 0 && (
-          <Reveal className="mt-16 rounded-[18px] bg-paper p-7 md:p-10">
-            <h2 className="text-[1.25rem] text-ink">لماذا تنضم إلى الوصل الوطنية؟</h2>
-            <ul className="mt-6 grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
-              {reasons.map((r, i) => (
-                <li key={i} className="flex items-center gap-3 text-[15.5px] text-ink-soft">
-                  <Check className="size-4 shrink-0 text-gold" />
-                  {typeof r === "string" ? r : `${r.title ?? ""} ${r.text ?? ""}`.trim()}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        )}
       </Section>
 
-      <Section muted id="apply">
-        <div className="grid gap-10 lg:grid-cols-[0.8fr_1.4fr] lg:gap-16">
+      <Section gold className="md:py-20">
+        <div className="grid gap-8 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
+          <SectionTitle title="لماذا تنضم إلى الوصل الوطنية؟" />
+          <ul className="display grid gap-x-10 gap-y-4 text-[clamp(1.4rem,2.2vw,1.9rem)] font-medium sm:grid-cols-2">
+            {whyJoin.map((r) => (
+              <li key={r}>{r}</li>
+            ))}
+          </ul>
+        </div>
+      </Section>
+
+      <Section id="apply">
+        <div className="grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
           <SectionTitle
-            kicker="التقديم"
-            className="self-start lg:sticky lg:top-28"
+            className="lg:sticky lg:top-32 lg:self-start"
             title="أرسل سيرتك الذاتية"
             text="اذكر الوظيفة التي تتقدم لها في عنوان الرسالة، وأرفق سيرتك الذاتية بصيغة PDF أو Word."
           />

@@ -28,3 +28,9 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+### Images
+
+Photos live in `public/media`. After adding or replacing one, run `npm run images` to regenerate the responsive WebP copies in `public/media/w` and the size list in `src/data/images.ts`, then commit both. Render them with `<Img>` from `src/components/site/Img.tsx`.
+
+The same command cuts every framed photo to one shape in `public/media/crop`: people 4:5 with heads at one size, scenes 4:3, client logos 2:1. Render those with `<Portrait>`, `<Scene>` or `<Cut>`. A new portrait needs its head position added to `heads` in `scripts/crop-images.mjs`; a scene that crops badly can get its own cut in `scenes`.

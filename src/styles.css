@@ -1,14 +1,22 @@
 @import "tailwindcss" source(none);
 @import "tw-animate-css";
+@import "@fontsource-variable/alexandria/wght.css";
+@import "@fontsource/ibm-plex-sans-arabic/400.css";
+@import "@fontsource/ibm-plex-sans-arabic/500.css";
+@import "@fontsource/ibm-plex-sans-arabic/600.css";
 @source "../src";
 
 @custom-variant dark (&:is(.dark *));
 
 /*
  * Alwasl National — design system
- * Brand gold #977C3B (extracted from the official logo), ink #111111.
- * Typography: Noto Kufi Arabic for headings (geometric, institutional),
- * IBM Plex Sans Arabic for reading text and figures.
+ *
+ * Colours are the company's own and nothing else: the logo gold on warm white, with
+ * a beige ground for alternate bands. The logo's crescent is the one decorative idea;
+ * everything around it stays plain.
+ *
+ * Headings: Alexandria (round geometric bowls, like the crescents). Reading text: IBM Plex Sans
+ * Arabic. Both are self-hosted.
  */
 
 @theme inline {
@@ -22,12 +30,10 @@
   --color-whatsapp: var(--whatsapp);
   --color-portrait: var(--portrait);
   --shadow-whatsapp: 0 18px 40px -14px color-mix(in oklab, var(--whatsapp) 75%, transparent);
-  --shadow-photo: 0 24px 50px -26px color-mix(in oklab, var(--foreground) 55%, transparent);
-  --shadow-header: 0 10px 30px -24px color-mix(in oklab, var(--foreground) 35%, transparent);
   --shadow-menu: 0 24px 50px -28px color-mix(in oklab, var(--foreground) 45%, transparent);
   --shadow-field: 0 0 0 3px color-mix(in oklab, var(--gold) 18%, transparent);
   --font-sans: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
-  --font-display: "Noto Kufi Arabic", "IBM Plex Sans Arabic", Tahoma, sans-serif;
+  --font-display: "Alexandria Variable", "IBM Plex Sans Arabic", Tahoma, sans-serif;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -39,6 +45,7 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-gold: var(--gold);
   --color-gold-soft: var(--gold-soft);
+  --color-gold-fill: var(--gold-fill);
   --color-gold-deep: var(--gold-deep);
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
@@ -68,56 +75,52 @@
 
 :root {
   --on-dark: #ffffff;
-  --whatsapp: #25D366;
-  --portrait: #BEA874;
-  --radius: 1rem;
+  --whatsapp: #25d366;
+  /* backdrop colour of the studio portraits */
+  --portrait: #bea874;
+  --radius: 0.75rem;
 
-  /* airy tinted canvas (jebaya-style), warmed toward the brand gold */
-  --background: oklch(0.985 0.006 90);
-  /* #111111 */
-  --foreground: oklch(0.181 0 0);
+  /* warm white page, beige bands */
+  --background: #fcfaf6;
+  --paper: #f7f3eb;
+  --line: #e7dfce;
 
+  /* reading text: near-black in the gold's own hue */
+  --ink: #2a2416;
+  --ink-soft: #423a28;
+  --foreground: var(--ink);
 
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.181 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.181 0 0);
+  /* the logo gold, then: a shade that carries white text, one for small text, a tint */
+  --gold: #977c3b;
+  --gold-fill: #876d32;
+  --gold-deep: #735c26;
+  --gold-soft: #dccca3;
 
-  /* brand gold #977C3B */
-  --gold: oklch(0.53 0.09 84.5);
-  /* lighter gold highlight #C9A961 */
-  --gold-soft: oklch(0.735 0.083 85.5);
-  /* deep gold #6E5926 */
-  --gold-deep: oklch(0.45 0.072 84);
-
-  --ink: oklch(0.181 0 0);
-  --ink-soft: oklch(0.28 0 0);
-  /* hairlines and a slightly deeper paper tone, both from the same warm hue */
-  --line: oklch(0.905 0.012 85);
-  --paper: oklch(0.965 0.012 85);
-
-  --primary: var(--gold);
-  --primary-foreground: oklch(1 0 0);
-
-  --secondary: oklch(0.968 0.005 85);
-  --secondary-foreground: oklch(0.181 0 0);
-  --muted: oklch(0.968 0.004 85);
-  --muted-foreground: oklch(0.32 0.006 85);
-  --accent: oklch(0.955 0.018 85);
-  --accent-foreground: oklch(0.45 0.072 84);
+  --card: #ffffff;
+  --card-foreground: var(--ink);
+  --popover: #ffffff;
+  --popover-foreground: var(--ink);
+  --primary: var(--gold-fill);
+  --primary-foreground: #ffffff;
+  --secondary: var(--paper);
+  --secondary-foreground: var(--ink);
+  --muted: var(--paper);
+  --muted-foreground: #5a5140;
+  --accent: #f1e9d6;
+  --accent-foreground: var(--gold-deep);
   --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0 0);
-  --border: oklch(0.9 0.006 85);
-  --input: oklch(0.9 0.006 85);
-  --ring: oklch(0.585 0.084 84.5);
-  --sidebar: oklch(0.984 0.003 85);
-  --sidebar-foreground: oklch(0.181 0 0);
-  --sidebar-primary: oklch(0.585 0.084 84.5);
-  --sidebar-primary-foreground: oklch(1 0 0);
-  --sidebar-accent: oklch(0.955 0.018 85);
-  --sidebar-accent-foreground: oklch(0.45 0.072 84);
-  --sidebar-border: oklch(0.9 0.006 85);
-  --sidebar-ring: oklch(0.585 0.084 84.5);
+  --destructive-foreground: #ffffff;
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--gold);
+  --sidebar: #ffffff;
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--gold-fill);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--gold-deep);
+  --sidebar-border: var(--line);
+  --sidebar-ring: var(--gold);
 }
 
 .dark {
@@ -150,7 +153,6 @@
   }
 
   html {
-    scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -170,8 +172,8 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    font-weight: 700;
-    line-height: 1.55;
+    font-weight: 600;
+    line-height: 1.45;
     letter-spacing: 0;
     text-wrap: balance;
   }
@@ -188,13 +190,14 @@
   :focus-visible {
     outline: 2px solid var(--gold);
     outline-offset: 3px;
-    border-radius: 6px;
+    border-radius: 4px;
+  }
+
+  .surface-gold :focus-visible {
+    outline-color: var(--on-dark);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
     *,
     *::before,
     *::after {
@@ -209,126 +212,285 @@
 @utility figures {
   font-family: var(--font-sans);
   font-variant-numeric: tabular-nums lining-nums;
-  font-feature-settings: "tnum" 1, "lnum" 1;
+  font-feature-settings:
+    "tnum" 1,
+    "lnum" 1;
 }
 
 @utility display {
   font-family: var(--font-display);
 }
 
-@utility gold-rule {
-  background-image: linear-gradient(90deg, var(--gold-deep), var(--gold-soft) 50%, var(--gold-deep));
+@utility surface-gold {
+  background-color: var(--gold-fill);
+  color: var(--on-dark);
 }
 
-@utility surface-dark {
-  background-color: var(--ink);
-  color: oklch(0.98 0 0);
+/* page gutter and measure, shared by every band */
+@utility shell {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 86rem;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
 }
 
-/* the warm hero ground: a flat paper tone with one quiet light source */
-@utility hero-canvas {
-  background:
-    radial-gradient(ellipse 55% 70% at 12% 0%, color-mix(in oklab, var(--gold-soft) 16%, transparent), transparent 70%),
-    var(--paper);
-}
-
-/* a sparse geometric lattice taken from the logo's interlocking mark */
-@utility lattice {
-  background-image:
-    linear-gradient(color-mix(in oklab, var(--gold) 6%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in oklab, var(--gold) 6%, transparent) 1px, transparent 1px);
-  background-size: 72px 72px;
-  mask-image: radial-gradient(ellipse 80% 90% at 15% 0%, black, transparent 75%);
-}
-
-/* the one card surface — flat, thin border, no floating shadow */
-@utility soft-card {
-  background-color: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  transition: border-color 0.25s ease;
-}
-
-@utility card-link {
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.5rem 1.75rem;
+  border-radius: 999px;
+  font-size: 0.9875rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  cursor: pointer;
   transition:
-    border-color 0.25s ease,
-    box-shadow 0.25s ease;
+    background-color 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+
+/* main action */
+@utility btn-gold {
+  background-color: var(--gold-fill);
+  color: var(--on-dark);
 
   &:hover {
-    border-color: color-mix(in oklab, var(--gold) 45%, transparent);
-    box-shadow: 0 1px 0 0 var(--gold) inset;
+    background-color: var(--gold-deep);
   }
 }
 
-/* short gold bar used before section names */
-@utility kicker-bar {
-  display: inline-block;
-  width: 28px;
-  height: 2px;
-  background: var(--gold);
-  border-radius: 2px;
-}
+/* second action on either surface */
+@utility btn-line {
+  border: 1.5px solid color-mix(in oklab, currentColor 35%, transparent);
 
-@utility pill {
-  border-radius: 999px;
-}
-
-/* section entrance: one restrained fade, no stagger cascade */
-@utility reveal {
-  opacity: 0;
-  transform: translateY(10px);
-  transition:
-    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-
-  &[data-visible="true"] {
-    opacity: 1;
-    transform: none;
+  &:hover {
+    border-color: currentColor;
   }
 }
 
-@keyframes marquee-rtl {
+@utility text-link {
+  font-weight: 600;
+  color: var(--gold-deep);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.4em;
+  transition: text-decoration-color 0.2s;
+
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* the logo file used as a stencil, so its colour follows the text colour */
+@utility logo-mask {
+  aspect-ratio: 1280 / 1115;
+  background-color: currentColor;
+  mask: url("/media/w/LOGO03_png-480.webp") center / contain no-repeat;
+}
+
+/* the only two photo shapes on the site: 4:3 scenes and 4:5 people */
+@utility frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background-color: var(--accent);
+
+  & > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: scale 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .group:hover & > img {
+    scale: 1.05;
+  }
+}
+
+/* page openings */
+@keyframes word-rise {
   from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(50%);
+    opacity: 0;
+    translate: 0 0.7em;
+    filter: blur(10px);
   }
 }
 
-@utility marquee-track {
-  animation: marquee-rtl 45s linear infinite;
+@utility word-rise {
+  display: inline-block;
+  animation: word-rise 1s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@utility after-title {
+  animation: word-rise 1s 0.65s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+/* client logos, drifting; the second copy of the row makes the loop seamless */
+@keyframes drift {
+  to {
+    translate: 50% 0;
+  }
+}
+
+@utility drift {
+  display: flex;
+  width: max-content;
+  animation: drift 50s linear infinite;
 
   &:hover {
     animation-play-state: paused;
   }
 }
 
-/* the hero's single orchestrated moment: the photo frame draws in */
-@keyframes frame-in {
-  from {
-    clip-path: inset(0 0 100% 0 round 18px);
-  }
-  to {
-    clip-path: inset(0 0 0 0 round 18px);
-  }
-}
-
-@utility frame-in {
-  animation: frame-in 1.1s cubic-bezier(0.65, 0, 0.35, 1) both;
-}
-
-@keyframes rise {
+/*
+ * Scroll-linked motion, driven by the browser itself. Where it isn't supported, or the
+ * visitor asks for less motion, everything simply stands in its final place.
+ */
+@keyframes lift {
   from {
     opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
+    translate: 0 4.5rem;
   }
 }
 
-@utility rise {
-  animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+@keyframes widen {
+  from {
+    clip-path: inset(10% 24% round 1.25rem);
+  }
+  to {
+    clip-path: inset(0 round 1.25rem);
+  }
+}
+
+@keyframes settle {
+  from {
+    scale: 1.25;
+  }
+  to {
+    scale: 1;
+  }
+}
+
+@keyframes ink {
+  from {
+    opacity: 0.16;
+  }
+}
+
+@keyframes uncover {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .lift {
+      animation: lift cubic-bezier(0.2, 0.7, 0.3, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 26%;
+    }
+    /* neighbours in a row follow one another */
+    .lift:nth-child(3n + 2) {
+      animation-range: entry 8% cover 30%;
+    }
+    .lift:nth-child(3n) {
+      animation-range: entry 16% cover 34%;
+    }
+    .widen {
+      animation: widen linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 48%;
+    }
+    .widen > img {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+    .ink-in {
+      view-timeline: --ink-in block;
+    }
+    .ink-in > span {
+      animation: ink linear both;
+      animation-timeline: --ink-in;
+    }
+    .uncover {
+      animation: uncover linear both;
+      animation-timeline: view();
+      animation-range: entry 40% cover 45%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drift {
+    width: auto;
+    flex-wrap: wrap;
+    animation: none !important;
+  }
+  .drift > [aria-hidden] {
+    display: none;
+  }
+}
+
+/* moving between pages: the old one lifts away as the new one rises */
+@keyframes page-out {
+  to {
+    opacity: 0;
+    translate: 0 -2rem;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    translate: 0 3rem;
+  }
+}
+
+.site-header {
+  view-transition-name: site-header;
+}
+
+::view-transition-old(root) {
+  animation: page-out 0.25s ease-in both;
+}
+
+::view-transition-new(root) {
+  animation: page-in 0.6s 0.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* native dialogs fade in and out without script */
+@utility photo-dialog {
+  opacity: 0;
+  transition:
+    opacity 0.2s,
+    overlay 0.2s allow-discrete,
+    display 0.2s allow-discrete;
+
+  &[open] {
+    opacity: 1;
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+  &::backdrop {
+    background-color: color-mix(in oklab, var(--paper) 97%, transparent);
+  }
 }

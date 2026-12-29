@@ -16,7 +16,7 @@ export function WhatsAppFab() {
       target="_blank"
       rel="noreferrer"
       aria-label="تواصل معنا عبر واتساب"
-      className="fixed bottom-4 start-4 z-50 grid size-12 md:bottom-6 md:start-6 md:size-14 place-items-center rounded-full bg-whatsapp text-on-dark shadow-whatsapp transition-transform hover:scale-105"
+      className="fixed bottom-4 end-4 z-50 grid size-12 md:bottom-6 md:end-6 md:size-14 place-items-center rounded-full bg-whatsapp text-ink shadow-whatsapp transition-transform hover:scale-105"
     >
       <WhatsAppIcon className="size-7 md:size-8" />
     </a>

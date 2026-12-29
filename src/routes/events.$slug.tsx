@@ -1,8 +1,9 @@
-import { Button } from "@/components/ui/button";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
-import { ArrowRight, CalendarDays, X } from "lucide-react";
-import { BrandFrame, PageHero, Section } from "@/components/site/ui";
+import { useRef, useState, type KeyboardEvent } from "react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { PageHero, Section } from "@/components/site/ui";
+import { Img, webp } from "@/components/site/Img";
 import { coverOf, getEvent } from "@/data/events";
 
 export const Route = createFileRoute("/events/$slug")({
@@ -14,7 +15,10 @@ export const Route = createFileRoute("/events/$slug")({
   head: ({ loaderData }) => {
     if (!loaderData) {
       return {
-        meta: [{ title: "الفعالية غير متوفرة — الوصل الوطنية" }, { name: "robots", content: "noindex" }],
+        meta: [
+          { title: "الفعالية غير متوفرة — الوصل الوطنية" },
+          { name: "robots", content: "noindex" },
+        ],
       };
     }
     const { event } = loaderData;
@@ -37,130 +41,142 @@ export const Route = createFileRoute("/events/$slug")({
 function EventNotFound() {
   return (
     <Section>
-      <div className="py-20 text-center">
-        <h1 className="text-xl text-ink">الفعالية غير متوفرة</h1>
-        <p className="mt-2 text-[15px] text-muted-foreground">ربما تغيّر رابط الفعالية. تصفّح جميع الفعاليات من الصفحة الرئيسية للأنشطة.</p>
-        <Link
-          to="/events"
-          className="mt-6 inline-flex rounded-full bg-gold px-6 py-2.5 text-sm font-medium text-primary-foreground hover:bg-gold-deep"
-        >
-          جميع الفعاليات
-        </Link>
-      </div>
+      <h1 className="text-[1.85rem]">الفعالية غير متوفرة</h1>
+      <p className="mt-2 text-muted-foreground">
+        ربما تغيّر رابط الفعالية. تصفّح جميع الفعاليات من الصفحة الرئيسية للأنشطة.
+      </p>
+      <Link to="/events" className="btn btn-gold mt-6">
+        جميع الفعاليات
+      </Link>
     </Section>
   );
 }
 
 function EventDetail() {
   const { event } = Route.useLoaderData();
-  const [open, setOpen] = useState<number | null>(null);
-  const images = event.gallery;
-
-  useEffect(() => {
-    if (open === null) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(null);
-      // RTL: the left arrow moves forward
-      if (e.key === "ArrowLeft") setOpen((i) => (i === null ? i : (i + 1) % images.length));
-      if (e.key === "ArrowRight") setOpen((i) => (i === null ? i : (i - 1 + images.length) % images.length));
-    };
-    document.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
-    };
-  }, [open, images.length]);
+  const cover = coverOf(event);
 
   return (
     <>
-      <PageHero eyebrow="الأنشطة والفعاليات" title={event.title} />
+      <PageHero eyebrow="الأنشطة والفعاليات" title={event.title} text={event.date} />
       <Section>
-        <div className="grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
-          {coverOf(event) ? (
-            <img
-              src={coverOf(event) ?? undefined}
+        <div className={cover ? "grid gap-12 lg:grid-cols-2 lg:gap-20" : undefined}>
+          {cover && (
+            <Img
+              src={cover}
               alt={event.title}
-              className="max-h-[620px] w-full rounded-[14px] object-cover"
-              loading="eager"
+              eager
+              sizes="(min-width: 64rem) 45vw, 100vw"
+              className="h-auto w-full rounded-[1.25rem] lg:sticky lg:top-28 lg:self-start"
             />
-          ) : (
-            <BrandFrame className="aspect-[4/3] w-full rounded-[14px]" />
           )}
           <div>
-            {event.date && (
-              <p className="figures flex items-center gap-2 text-[14px] text-gold-deep">
-                <CalendarDays className="size-4" />
-                {event.date}
-              </p>
-            )}
             {event.text && (
-              <div className="mt-4 whitespace-pre-line text-[15.5px] leading-9 text-ink-soft">{event.text.replace(/\t/g, " ")}</div>
+              <div className="max-w-[66ch] text-[17px] leading-[2.05] whitespace-pre-line">
+                {event.text.replace(/\t/g, " ")}
+              </div>
             )}
-            <Link
-              to="/events"
-              className="mt-8 inline-flex items-center gap-2 text-[14.5px] font-medium text-gold-deep underline-offset-4 hover:underline"
-            >
-              <ArrowRight className="size-4" />
+            <Link to="/events" className="text-link mt-8 inline-block">
               العودة إلى جميع الفعاليات
             </Link>
           </div>
         </div>
 
-        {images.length > 0 && (
-          <div className="mt-16 border-t border-line pt-10">
-            <h2 className="text-[1.25rem] text-ink">
-              معرض الصور <span className="figures text-[15px] font-normal text-muted-foreground">({images.length})</span>
-            </h2>
-            <div className="mt-7 columns-2 gap-3 md:columns-3 lg:columns-4">
-              {images.map((g, i) => (
-                <Button variant="unstyled" size="unstyled"
-                  key={g + i}
-                  type="button"
-                  onClick={() => setOpen(i)}
-                  className="mb-3 block w-full overflow-hidden rounded-[10px] bg-paper"
-                  aria-label={`عرض الصورة ${i + 1} بحجم أكبر`}
-                >
-                  <img
-                    src={g}
-                    alt={`${event.title} - صورة ${i + 1}`}
-                    loading="lazy"
-                    className="w-full transition-transform duration-500 hover:scale-[1.03]"
-                  />
-                </Button>
-              ))}
-            </div>
-          </div>
+        {event.gallery.length > 0 && (
+          <Gallery key={event.slug} images={event.gallery} title={event.title} />
         )}
       </Section>
+    </>
+  );
+}
 
-      {open !== null && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="عارض الصور"
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-ink/92 p-4"
-          onClick={() => setOpen(null)}
-        >
-          <img
-            src={images[open]}
-            alt={`${event.title} - صورة ${open + 1}`}
-            className="max-h-[86vh] max-w-full rounded-[10px] object-contain"
-            onClick={(e) => e.stopPropagation()}
-          />
-          <Button variant="unstyled" size="unstyled"
+function Gallery({ images, title }: { images: string[]; title: string }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [current, setCurrent] = useState(0);
+  const step = (by: number) => setCurrent((i) => (i + by + images.length) % images.length);
+
+  function onKeyDown(e: KeyboardEvent) {
+    // RTL: the left arrow moves forward
+    if (e.key === "ArrowLeft") step(1);
+    if (e.key === "ArrowRight") step(-1);
+  }
+
+  const control =
+    "absolute grid size-12 cursor-pointer place-items-center rounded-full bg-gold-fill text-white hover:bg-gold-deep [&_svg]:size-6";
+
+  return (
+    <div className="mt-20">
+      <h2 className="text-[1.85rem]">
+        معرض الصور{" "}
+        <span className="font-sans text-[17px] font-medium text-muted-foreground">
+          ({images.length})
+        </span>
+      </h2>
+      <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5 lg:grid-cols-4">
+        {images.map((src, i) => (
+          <Button
+            variant="unstyled"
+            size="unstyled"
+            key={src + i}
             type="button"
-            onClick={() => setOpen(null)}
-            className="absolute end-5 top-5 grid size-11 place-items-center rounded-full bg-on-dark/10 text-on-dark hover:bg-on-dark/20"
+            onClick={() => {
+              setCurrent(i);
+              dialog.current?.showModal();
+            }}
+            className="group frame block aspect-square cursor-zoom-in"
+            aria-label={`عرض الصورة ${i + 1} بحجم أكبر`}
+          >
+            <Img src={src} alt="" sizes="(min-width: 64rem) 20rem, 50vw" />
+          </Button>
+        ))}
+      </div>
+
+      <dialog
+        ref={dialog}
+        aria-label={`معرض صور: ${title}`}
+        onKeyDown={onKeyDown}
+        onClick={(e) => e.target === e.currentTarget && dialog.current?.close()}
+        className="photo-dialog m-auto max-h-none max-w-none bg-transparent"
+      >
+        <img
+          src={webp(images[current] ?? "", 1600)}
+          alt={`${title}، صورة ${current + 1}`}
+          className="max-h-[80dvh] max-w-[94vw] rounded-lg object-contain md:max-w-[80vw]"
+        />
+        <div className="figures relative mt-3 h-12 text-ink" dir="rtl">
+          {images.length > 1 && (
+            <>
+              <button
+                type="button"
+                onClick={() => step(-1)}
+                className={`${control} start-0`}
+                aria-label="الصورة السابقة"
+              >
+                <ChevronRight />
+              </button>
+              <button
+                type="button"
+                onClick={() => step(1)}
+                className={`${control} start-14`}
+                aria-label="الصورة التالية"
+              >
+                <ChevronLeft />
+              </button>
+            </>
+          )}
+          <p aria-live="polite" className="absolute inset-x-28 text-center leading-[3rem]">
+            {current + 1} / {images.length}
+          </p>
+          <button
+            type="button"
+            onClick={() => dialog.current?.close()}
+            className={`${control} end-0`}
             aria-label="إغلاق"
           >
-            <X className="size-5" />
-          </Button>
-          <p className="figures absolute bottom-5 left-1/2 -translate-x-1/2 text-[13px] text-on-dark/70">
-            {open + 1} / {images.length}
-          </p>
+            <X />
+          </button>
         </div>
-      )}
-    </>
+      </dialog>
+    </div>
   );
 }

@@ -6,7 +6,11 @@ export const Route = createFileRoute("/principles")({
   head: () => ({
     meta: [
       { title: "مبادئ حماية عملاء المؤسسات المالية — الوصل الوطنية" },
-      { name: "description", content: "وثيقة مبادئ حماية عملاء المؤسسات المالية المعتمدة لدى شركة الوصل الوطنية لتحصيل ديون جهات التمويل." },
+      {
+        name: "description",
+        content:
+          "وثيقة مبادئ حماية عملاء المؤسسات المالية المعتمدة لدى شركة الوصل الوطنية لتحصيل ديون جهات التمويل.",
+      },
       { property: "og:title", content: "مبادئ حماية عملاء المؤسسات المالية" },
       { property: "og:description", content: "اطلع على وثيقة مبادئ حماية العملاء." },
       { name: "twitter:card", content: "summary_large_image" },

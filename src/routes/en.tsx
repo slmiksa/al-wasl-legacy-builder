@@ -1,13 +1,22 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { GoldMark } from "@/components/site/Mark";
+import { Scene, Section } from "@/components/site/ui";
 import { company, officeImages, offices, stats } from "@/data/site";
 
 export const Route = createFileRoute("/en")({
   head: () => ({
     meta: [
       { title: "Alwasl National Debt Collection Company" },
-      { name: "description", content: "A leading Saudi debt collection agency established in 2012, licensed and supervised by the Saudi Central Bank." },
+      {
+        name: "description",
+        content:
+          "A leading Saudi debt collection agency established in 2012, licensed and supervised by the Saudi Central Bank.",
+      },
       { property: "og:title", content: "Alwasl National Debt Collection Company" },
-      { property: "og:description", content: "Professional debt collection services across Jeddah, Riyadh and Dammam." },
+      {
+        property: "og:description",
+        content: "Professional debt collection services across Jeddah, Riyadh and Dammam.",
+      },
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/en" },
@@ -22,95 +31,85 @@ const statsEn: Record<string, string> = {
   "موظف محصل": "Collection agents",
   "موظف اداري": "Administrative staff",
   "محامي ومحامية": "Lawyers",
-  "أفرع": "Branches",
+  أفرع: "Branches",
   "اجمالي التحصيل": "Total collected",
 };
 
 function En() {
   return (
-    <div dir="ltr" lang="en" className="bg-background [font-family:'IBM_Plex_Sans_Arabic',system-ui,sans-serif]">
-      <section className="hero-canvas relative overflow-hidden border-b border-line">
-        <div aria-hidden className="lattice pointer-events-none absolute inset-0" />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 md:py-24 lg:grid-cols-[1.1fr_1fr]">
-          <div className="rise">
-            <p className="text-[14px] font-medium text-gold-deep">Supervised and regulated by the Saudi Central Bank</p>
-            <h1 className="mt-5 text-[2.2rem] leading-[1.2] tracking-normal text-ink [font-family:inherit] md:text-[3.2rem]">
+    <div dir="ltr" lang="en">
+      <section className="bg-paper overflow-hidden">
+        <div className="shell grid items-center gap-10 pt-10 pb-16 md:grid-cols-[1.25fr_1fr] md:py-20 lg:gap-16">
+          <div>
+            <h1 className="text-[clamp(2.4rem,5vw,4.8rem)] leading-[1.12]">
               Alwasl National Debt Collection Company
             </h1>
-            <p className="mt-6 max-w-[56ch] text-[17px] leading-8 text-muted-foreground">
-              A leading debt collection agency based in Saudi Arabia, established in 2012 and operating under the
-              supervision of the Saudi Central Bank, with branches in Jeddah, Riyadh and Dammam.
+            <p className="mt-6 max-w-[56ch] text-[18px] leading-relaxed text-ink-soft">
+              A leading debt collection agency based in Saudi Arabia, established in 2012 and
+              operating under the supervision of the Saudi Central Bank, with branches in Jeddah,
+              Riyadh and Dammam.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <a
-                href={company.whatsapp}
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-full bg-gold px-7 py-3 text-[15px] font-medium text-primary-foreground transition-colors hover:bg-gold-deep"
-              >
+              <a href={company.whatsapp} target="_blank" rel="noreferrer" className="btn btn-gold">
                 Contact us on WhatsApp
               </a>
-              <Link
-                to="/"
-                lang="ar"
-                className="rounded-full border border-ink/15 bg-card px-7 py-3 text-[15px] font-medium text-ink transition-colors hover:border-gold hover:text-gold-deep"
-              >
+              <Link to="/" lang="ar" className="btn btn-line">
                 النسخة العربية
               </Link>
             </div>
           </div>
-          <img
-            src={officeImages[0]}
-            alt="Alwasl National head office reception in Jeddah"
-            className="frame-in aspect-[4/3.2] w-full rounded-[18px] object-cover"
-          />
+          <GoldMark className="mx-auto w-[min(80vw,24rem)] max-md:order-first md:w-full" />
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 py-16 md:py-20">
-        <dl className="grid grid-cols-2 border-t border-line sm:grid-cols-3 lg:grid-cols-6">
+      <Section>
+        <dl className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-6">
           {stats.map((s) => (
-            <div key={s.label} className="border-b border-line py-7 pe-4">
-              <dt className="text-[13.5px] text-muted-foreground">{statsEn[s.label] ?? s.label}</dt>
-              <dd className="figures mt-2 text-[1.9rem] font-semibold leading-none text-ink">
+            <div key={s.label} className="flex flex-col-reverse justify-end">
+              <dt className="text-muted-foreground">{statsEn[s.label] ?? s.label}</dt>
+              <dd className="display text-[2.75rem] leading-tight font-semibold">
                 {s.value.replace(" مليار ريال", "")}
-                {s.value.includes("مليار") && <span className="ms-1.5 text-[15px] text-muted-foreground">billion SAR</span>}
+                {s.value.includes("مليار") && (
+                  <span className="ms-1.5 font-sans text-[15px]">billion SAR</span>
+                )}
               </dd>
             </div>
           ))}
         </dl>
 
-        <div className="mt-14 grid gap-6 md:grid-cols-3">
-          {offices.map((o, i) => (
-            <a
-              key={o.city}
-              href={o.map}
-              target="_blank"
-              rel="noreferrer"
-              className="soft-card card-link p-6"
-            >
-              <p className="text-[13px] text-gold-deep">{i === 0 ? "Head office" : "Branch"}</p>
-              <p className="mt-1 text-xl font-semibold text-ink">{["Jeddah", "Riyadh", "Dammam"][i] ?? o.city}</p>
-              <p className="mt-3 text-[14px] text-muted-foreground">View on map</p>
-            </a>
-          ))}
+        <div className="mt-20 grid items-center gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
+          <Scene
+            src={officeImages[0] ?? ""}
+            alt="Alwasl National head office reception in Jeddah"
+          />
+          <ul className="grid gap-7">
+            {offices.map((o, i) => (
+              <li key={o.city}>
+                <h2 className="text-[1.75rem]">{["Jeddah", "Riyadh", "Dammam"][i] ?? o.city}</h2>
+                <p className="text-muted-foreground">{i === 0 ? "Head office" : "Branch"}</p>
+                <a href={o.map} target="_blank" rel="noreferrer" className="text-link">
+                  View on map
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <p className="figures mt-14 text-[15px] text-muted-foreground">
-          <a className="text-gold-deep underline-offset-4 hover:underline" href={`mailto:${company.email}`}>
+        <div className="figures mt-16 flex flex-wrap gap-x-10 gap-y-2 text-[17px]">
+          <a className="text-link" href={`mailto:${company.email}`}>
             {company.email}
           </a>
-          <span className="mx-3 text-line">|</span>
-          <a className="hover:text-gold-deep" href={`tel:${company.unified}`}>
+          <a className="text-link" href={`tel:${company.unified}`}>
             {company.unified}
           </a>
-          <span className="mx-3 text-line">|</span>
-          Toll free{" "}
-          <a className="hover:text-gold-deep" href={`tel:${company.toll}`}>
-            {company.toll}
-          </a>
-        </p>
-      </section>
+          <span>
+            Toll free{" "}
+            <a className="text-link" href={`tel:${company.toll}`}>
+              {company.toll}
+            </a>
+          </span>
+        </div>
+      </Section>
     </div>
   );
 }
